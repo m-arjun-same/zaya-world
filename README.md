@@ -1,29 +1,16 @@
-# ZAYA World v4 — Phase 1 sample
-MindCurator-standard rebuild, plan order one by one. Phase 1: connected Sydney
-skeleton (harbour, bridge, clean roads, districts) with ZAYA Potts Point fully
-built — giant marble sign, queue/host, palm-ceiling interior, DJ Stevie, long
-backlit bar, exactly 14 numbered VIP booths, manager 3-stop tour, day/night,
-drivable car, walking character, guided Step 1/7 UI, minimap/full map.
-Other 6 venues (ANA, Arcade, New Brighton, Greenwood, Le Montage, Doltone)
-are marked plots only, built one by one after Jai's verdict.
-Engine patterns adapted from MindCurator World (Jai's): clean road spec,
-white premium UI, guided journey/manager tour, adaptive quality. No
-MindCurator buildings/content copied. FLOORKULT techniques (beat crowd,
-light beams) rebuilt in own code; no code/assets copied.
-Honesty: ZAYA new interior is not public before 19 Dec 2026 opening; built
-from same-address floor plan + old Double Bay ZAYA look. No invented
-prices/capacity/dress code. WhatsApp +61 470 528 741.
+# ZAYA World
 
-v4: proper Ara characters ported from MindCurator World (Jai's own repo,
-credited): player = assets/char/driver.glb (Idle/Walk/Run/Open door/
-Board/Alight/Sit), manager/host/DJ/bar staff/crowd/queue/booth guests =
-Ara NPC bodies + shared motions.glb. No capsule people. Crowd counts
-scaled on mobile, NPC mixers throttled by distance for smoothness.
-v5: designer-grade detail pass matching plan samples 01/02/03 — procedural
-stucco/stone/marble/asphalt/pavement/leather/wood textures, cornices,
-pilasters, framed/shuttered warm windows, balcony rails+planters, glass
-mullions, awning+fascia marble sign, arched entrance canopy/steps/rails,
-planters/uplights, street furniture; interior marble columns, green walls,
-LED screens, ceiling beams/LED strips/rattan pendants/vines/palms, marble
-DJ booth with decks + neon frame, marble bar with stools/taps/mirror
-shelves, tufted booths with planter dividers, lounge deck. Still Phase 1.
+Sydney 3D world for ZAYA Sydney and Stephen "Stevie" Melani's event locations.
+Code-clone base: MindCurator World v220 (Jai's own repo, cloned with his explicit approval
+2026-12-17), engine/road/car/Ara character/NPC/manager/journey/UI/minimap/mobile/day-night
+systems kept, MindCurator buildings/content/branding removed, ZAYA content built in.
+Client character ported from Slop New York (MIT) via MindCurator World; not used in Phase 1.
+
+Phase 1 (v6): connected Sydney skeleton (harbour, bridge, roads), ZAYA Potts Point building +
+interior (14 VIP booths), other 6 venues marked plots only. Plan one by one with Jai's verdict
+before each next building: ANA, Arcade Bar, New Brighton Hotel, Greenwood Hotel, Le Montage,
+Doltone House.
+
+Facts: 36 Bayswater Rd Potts Point, Saturdays 10 PM-3 AM, WhatsApp +61 470 528 741.
+No invented prices/capacity/dress code. New ZAYA interior not public before 19 Dec 2026:
+floor plan + old ZAYA look, not claimed exact.

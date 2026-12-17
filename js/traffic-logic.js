@@ -1,0 +1,14 @@
+/* Mind Curator World — signal timing, pure and testable in Node (after Slop New York's street
+   signals, adapted to our left-hand roundabout: three arms, one green at a time). No ambient
+   traffic drives around (Jai, 2026-12-13), so this is signals only. */
+
+export const ARMS = ['S', 'E', 'W'];
+
+/* one arm green at a time: green 9 s, amber 2.5 s, all-red 1.5 s, then the next arm */
+export const SLOT = 13, GREEN = 9, AMBER = 2.5;
+export function signalState(t, arm) {
+  const i = ARMS.indexOf(arm), cyc = SLOT * ARMS.length;
+  const lt = ((t % cyc) + cyc) % cyc, slot = Math.floor(lt / SLOT), ph = lt - slot * SLOT;
+  const phase = slot !== i ? 'red' : ph < GREEN ? 'green' : ph < GREEN + AMBER ? 'amber' : 'red';
+  return { phase, ped: phase === 'red', left: phase === 'green' ? GREEN - ph : phase === 'amber' ? GREEN + AMBER - ph : 0 };
+}

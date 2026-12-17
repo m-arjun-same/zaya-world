@@ -1,65 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ZAYA World — Sydney's No.1 Saturday</title>
-<style>
-*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#070a09;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#111}
-#c{position:fixed;inset:0}canvas{display:block}
-#load{position:fixed;inset:0;background:#050807;color:#fff;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:60;transition:opacity .6s;text-align:center;padding:20px}
-#load h1{font-size:clamp(52px,11vw,110px);letter-spacing:.16em;font-weight:900}
-#load p{color:#9fd8b4;letter-spacing:.3em;font-size:12px}#bar{width:min(340px,70vw);height:3px;background:#223}#bar i{display:block;height:100%;width:60%;background:#ff7a1a}
-.hud{position:fixed;z-index:10}.card{background:rgba(255,255,255,.94);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
-#obj{top:14px;left:14px;padding:16px 18px;width:min(360px,78vw)}
-#obj .step{font-size:11px;letter-spacing:.24em;font-weight:800;color:#ff7a1a}
-#obj h2{font-size:30px;line-height:1.02;font-weight:900;margin:5px 0}
-#obj .rule{height:3px;background:#ff7a1a;width:56px;border-radius:3px;margin:8px 0}
-#obj p{font-size:13px;color:#444;line-height:1.45}
-#obj .meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.pill{font-size:11px;font-weight:800;background:#eef3ef;border-radius:999px;padding:6px 10px}.pill b{color:#0d7a43}
-#btns{top:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:58vw}
-button,a.btn{appearance:none;border:0;background:rgba(255,255,255,.94);color:#111;border-radius:999px;padding:10px 15px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-button.on{background:#111;color:#fff}button.orange,a.orange{background:#ff7a1a;color:#fff}
-#mapWrap{right:14px;bottom:14px;width:190px;height:158px;padding:8px;cursor:pointer}
-#mapWrap canvas{width:100%;height:100%;border-radius:12px}
-#mapWrap small{position:absolute;left:16px;top:12px;font-size:10px;font-weight:900;letter-spacing:.18em}
-#hint{left:14px;bottom:14px;padding:10px 14px;font-size:12px;color:#333;max-width:56vw}
-#act{left:50%;bottom:96px;transform:translateX(-50%);display:none;background:#ff7a1a;color:#fff;padding:14px 22px;font-size:15px}
-#talk{right:14px;bottom:186px;display:none}
-#sub{left:50%;bottom:150px;transform:translateX(-50%);width:min(620px,92vw);padding:16px 18px;display:none}
-#sub b{font-size:12px;letter-spacing:.18em;color:#0d7a43}#sub p{font-size:17px;line-height:1.45;margin:6px 0 10px}
-#sub .row{display:flex;gap:8px;align-items:center}#prog{flex:1;height:5px;background:#e5eae5;border-radius:5px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#ff7a1a}
-#fullmap{inset:0;background:rgba(4,8,6,.72);display:none;align-items:center;justify-content:center;z-index:40}
-#fullmap .card{width:min(860px,94vw);padding:18px}#fullmap canvas{width:100%;height:min(62vh,560px);border-radius:14px}
-#fullmap h3{font-size:26px;font-weight:900;margin-bottom:10px}
-#joy{left:24px;bottom:82px;width:118px;height:118px;border-radius:50%;display:none;touch-action:none;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.65)}
-#joy i{position:absolute;left:38px;top:38px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92)}
-#driveUI{right:216px;bottom:18px;display:none;gap:10px;align-items:flex-end}
-#driveUI button{width:66px;height:66px;border-radius:50%;touch-action:none}#driveUI .pedal{height:88px;border-radius:22px}
-@media(pointer:coarse){#joy{display:block}#hint{display:none}#mapWrap{width:138px;height:116px}#obj{width:min(300px,62vw)}#obj h2{font-size:23px}#driveUI{right:162px}}
-@media(max-width:640px){#btns{max-width:44vw}button,a.btn{padding:8px 11px;font-size:12px}}
-</style></head><body>
-<div id="c"></div>
-<div id="load"><h1>ZAYA</h1><p>SYDNEY'S NO.1 SATURDAY</p><div id="bar"><i></i></div><p>BUILDING SYDNEY · LOADING ARA CHARACTER…</p></div>
-<div class="hud card" id="obj">
- <div class="step" id="stepTxt">STEP 1 / 7 · POTTS POINT</div>
- <h2 id="objTitle">Go to ZAYA</h2><div class="rule"></div>
- <p id="objBody">36 Bayswater Rd. Walk or drive to the orange beacon, enter through the front door, then speak with the manager.</p>
- <div class="meta"><span class="pill">📍 <b id="dist">— m</b></span><span class="pill" id="cd">Next Saturday…</span><span class="pill" id="modePill">🚶 Walk</span></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>ZAYA Sydney — the world</title>
+<meta name="description" content="ZAYA Sydney, Sydney's No.1 Saturday destination. Drive Sydney to ZAYA and Stevie Melani's event locations.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="stylesheet" href="css/world.css?v=6">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js?v=209","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body class="is-loading">
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div id="loader" role="status" aria-live="polite">
+  <canvas id="bp" aria-hidden="true"></canvas>
+  <p class="ld-brand">ZAYA Sydney <span>Sydney plan 1:500</span></p>
+  <p class="ld-num"><b id="ldn">000</b><i>%</i></p>
+  <p class="ld-what" id="ldw">Opening Sydney</p>
 </div>
-<div class="hud" id="btns">
- <button id="dayBtn">☀ Day</button><button id="nightBtn" class="on">🌙 Night</button><button id="autoBtn">Auto</button>
- <a class="btn orange" target="_blank" rel="noopener" href="https://www.eventbrite.com.au/o/110357727151">Tickets</a>
- <a class="btn" target="_blank" rel="noopener" href="https://wa.me/61470528741">WhatsApp</a>
+
+<section id="start" hidden>
+  <p class="st-brand">ZAYA Sydney <span>Potts Point</span></p>
+  <div class="st-copy">
+    <h1>Sydney's No.1<br>Saturday.</h1>
+    <p>Drive Sydney. Step into ZAYA.</p>
+  </div>
+  <div class="st-go">
+    <button id="ignite" type="button" aria-label="Hold to start"><span>Hold to start</span><i><b id="ignbar"></b></i></button>
+    <button class="lnk" id="aspage" type="button">Read as a page</button>
+  </div>
+</section>
+
+<div id="hud" hidden>
+  <p class="hd-brand">ZAYA Sydney<span id="clk"></span></p>
+  <button class="hd-next" id="nx" type="button"><span id="nxk">Next</span><b id="nxn">ZAYA</b><i id="nxd"></i></button>
+  <nav class="hd-nav"><button id="hmap" type="button">Plan</button><button id="hpage" type="button">Page</button></nav>
+  <button class="hd-mini" id="minib" type="button" aria-label="Open the plan"><canvas id="mini"></canvas></button>
+  <p class="hd-speed"><b id="spd">0</b><span>km/h</span></p>
+  <button id="fact" class="hd-act" type="button" hidden><kbd>F</kbd><span id="factt">Step out</span></button>
+  <div id="alts" class="hd-alts"></div>
+  <p class="hd-keys">W A S D to drive<span> · space to brake · M for the plan</span></p>
 </div>
-<div class="hud card" id="sub"><b id="subWho">MANAGER</b><p id="subTxt"></p>
- <div class="row"><div id="prog"><i></i></div><button id="subNext" class="orange">Next</button><button id="subSkip">Finish / Skip</button></div>
+
+<div id="touch" hidden>
+  <div id="tstick"><i id="tnub"></i></div>
+  <div id="twheel" role="slider" aria-label="Steering"><span class="tw-l">&#9664;</span><i id="twheelrim"><b></b></i><span class="tw-r">&#9654;</span><em>Steering</em></div>
+  <button id="tup" type="button">Up</button>
+  <button id="tdown" type="button">Down</button>
+  <button id="tbrake" type="button"><span>Brake</span></button>
+  <button id="tgas" type="button"><span>Accelerator</span></button>
 </div>
-<button class="hud" id="act">Enter car</button>
-<button class="hud orange" id="talk">💬 Talk</button>
-<div class="hud card" id="hint">WASD move / drive · Drag look · Shift run · <b>E</b> car · <b>T</b> talk · Free roam — Phase 1: ZAYA fully built</div>
-<div class="hud card" id="mapWrap"><small>SYDNEY</small><canvas id="mm" width="380" height="316"></canvas></div>
-<div class="hud" id="fullmap"><div class="card"><h3>Sydney — his event locations</h3><canvas id="fm" width="1000" height="640"></canvas><p style="font-size:13px;color:#555;margin:10px 0">Phase 1 sample: ZAYA is fully built. Other locations are marked plots — built one by one after your verdict.</p><button id="closeMap" class="orange">Close map</button></div></div>
-<div class="hud" id="joy"><i></i></div>
-<div class="hud" id="driveUI"><button id="steerL">◀</button><button id="steerR">▶</button><button id="brk" class="pedal">BRAKE</button><button id="gas" class="pedal orange">GAS</button></div>
-<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js?v=5","three/addons/":"./vendor/three/examples/jsm/"}}</script>
-<script type="module" src="js/world.js?v=5"></script>
-</body></html>
+
+<aside id="dock" hidden aria-live="polite"><button class="lnk" id="dockx" type="button">Drive off ×</button><div id="dockin"></div></aside>
+<section id="map" hidden><canvas id="mapc"></canvas><p>Map · tap a place to teleport · Shift-click anywhere safe · M or Esc to close</p></section>
+<main id="page" hidden tabindex="-1"></main>
+
+<noscript><div class="nojs"><h1>ZAYA Sydney</h1><p>36 Bayswater Rd, Potts Point. Every Saturday 10 PM-3 AM.</p><p>WhatsApp <a href="https://wa.me/61470528741">+61 470 528 741</a> · <a href="mailto:info@zayasydney.com">info@zayasydney.com</a></p></div></noscript>
+
+<script>if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};}</script>
+<script>window.MC = window.MC || {}; MC.V = 6;</script>
+<script src="js/data.js?v=6"></script>
+<script src="js/work.js?v=6"></script>
+<script type="module" src="js/main.js?v=6"></script>
+</body>
+</html>
