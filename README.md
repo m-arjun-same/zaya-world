@@ -19,3 +19,11 @@ credited): player = assets/char/driver.glb (Idle/Walk/Run/Open door/
 Board/Alight/Sit), manager/host/DJ/bar staff/crowd/queue/booth guests =
 Ara NPC bodies + shared motions.glb. No capsule people. Crowd counts
 scaled on mobile, NPC mixers throttled by distance for smoothness.
+v5: designer-grade detail pass matching plan samples 01/02/03 — procedural
+stucco/stone/marble/asphalt/pavement/leather/wood textures, cornices,
+pilasters, framed/shuttered warm windows, balcony rails+planters, glass
+mullions, awning+fascia marble sign, arched entrance canopy/steps/rails,
+planters/uplights, street furniture; interior marble columns, green walls,
+LED screens, ceiling beams/LED strips/rattan pendants/vines/palms, marble
+DJ booth with decks + neon frame, marble bar with stools/taps/mirror
+shelves, tufted booths with planter dividers, lounge deck. Still Phase 1.
