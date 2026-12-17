@@ -1,9 +1,15 @@
-# ZAYA World v2
-One connected Sydney 3D world: roads, harbour bridge, drivable car, walking character,
-day/night, and Stephen "Stevie" Melani's 7 event locations built from full-view
-reference photos: ZAYA Potts Point, ANA Double Bay, Arcade Bar Sydney, New Brighton
-Hotel Manly (Shark Bar L3), Greenwood Hotel North Sydney, Le Montage Lilyfield,
-Doltone House Jones Bay Wharf. Interiors from wide-interior references, lifts/stairs
-in multi-floor venues, event crowd/DJ/lighting in own code.
-Honesty: ZAYA new interior is not public before 19 Dec 2026 opening; built from
-same-address floor plan + old Double Bay ZAYA look. No invented prices/capacity.
+# ZAYA World v3 — Phase 1 sample
+MindCurator-standard rebuild, plan order one by one. Phase 1: connected Sydney
+skeleton (harbour, bridge, clean roads, districts) with ZAYA Potts Point fully
+built — giant marble sign, queue/host, palm-ceiling interior, DJ Stevie, long
+backlit bar, exactly 14 numbered VIP booths, manager 3-stop tour, day/night,
+drivable car, walking character, guided Step 1/7 UI, minimap/full map.
+Other 6 venues (ANA, Arcade, New Brighton, Greenwood, Le Montage, Doltone)
+are marked plots only, built one by one after Jai's verdict.
+Engine patterns adapted from MindCurator World (Jai's): clean road spec,
+white premium UI, guided journey/manager tour, adaptive quality. No
+MindCurator buildings/content copied. FLOORKULT techniques (beat crowd,
+light beams) rebuilt in own code; no code/assets copied.
+Honesty: ZAYA new interior is not public before 19 Dec 2026 opening; built
+from same-address floor plan + old Double Bay ZAYA look. No invented
+prices/capacity/dress code. WhatsApp +61 470 528 741.

@@ -1,39 +1,65 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ZAYA World — Sydney Event Locations</title>
+<title>ZAYA World — Sydney's No.1 Saturday</title>
 <style>
-*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#050807;font-family:Inter,system-ui,Arial,sans-serif;color:#fff}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#070a09;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#111}
 #c{position:fixed;inset:0}canvas{display:block}
-#load{position:fixed;inset:0;background:#050807;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:50;transition:opacity .6s}
-#load h1{font-size:clamp(44px,10vw,96px);letter-spacing:.18em;font-weight:900;color:#f4f7f4}
-#load p{color:#9fd8b4;letter-spacing:.28em;font-size:12px}#bar{width:min(340px,70vw);height:3px;background:#223}#bar i{display:block;height:100%;width:40%;background:#ff7a1a}
-.hud{position:fixed;z-index:10}.panel{background:rgba(5,10,8,.72);border:1px solid rgba(120,255,170,.25);border-radius:14px;backdrop-filter:blur(8px)}
-#top{top:12px;left:12px;padding:10px 14px;max-width:min(430px,72vw)}
-#top b{font-size:22px;letter-spacing:.22em}#top small{display:block;color:#bfe9cc;margin-top:2px;font-size:12px}
-#loc{color:#ffb066;font-weight:700}
-#btns{top:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:62vw}
-button,a.btn{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(5,10,8,.78);color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
-button.on{background:#0d7a43;border-color:#39d98a}
-#map{right:12px;bottom:12px;width:168px;height:140px;padding:6px}#map canvas{width:100%;height:100%}
-#hint{left:12px;bottom:12px;padding:9px 12px;font-size:12px;color:#d8f3df;max-width:62vw}
-#act{left:50%;bottom:86px;transform:translateX(-50%);display:none;background:#ff7a1a;border-color:#ffb066;color:#160a02}
-#joy{left:22px;bottom:74px;width:112px;height:112px;border-radius:50%;display:none;touch-action:none}
-#joy i{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85)}
-#pedals{right:196px;bottom:22px;display:none;gap:10px}#pedals button{width:64px;height:64px;border-radius:50%}
-@media(pointer:coarse){#joy{display:block}#hint{display:none}#map{width:126px;height:106px}}
+#load{position:fixed;inset:0;background:#050807;color:#fff;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:60;transition:opacity .6s;text-align:center;padding:20px}
+#load h1{font-size:clamp(52px,11vw,110px);letter-spacing:.16em;font-weight:900}
+#load p{color:#9fd8b4;letter-spacing:.3em;font-size:12px}#bar{width:min(340px,70vw);height:3px;background:#223}#bar i{display:block;height:100%;width:60%;background:#ff7a1a}
+.hud{position:fixed;z-index:10}.card{background:rgba(255,255,255,.94);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
+#obj{top:14px;left:14px;padding:16px 18px;width:min(360px,78vw)}
+#obj .step{font-size:11px;letter-spacing:.24em;font-weight:800;color:#ff7a1a}
+#obj h2{font-size:30px;line-height:1.02;font-weight:900;margin:5px 0}
+#obj .rule{height:3px;background:#ff7a1a;width:56px;border-radius:3px;margin:8px 0}
+#obj p{font-size:13px;color:#444;line-height:1.45}
+#obj .meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;background:#eef3ef;border-radius:999px;padding:6px 10px}.pill b{color:#0d7a43}
+#btns{top:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:58vw}
+button,a.btn{appearance:none;border:0;background:rgba(255,255,255,.94);color:#111;border-radius:999px;padding:10px 15px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+button.on{background:#111;color:#fff}button.orange,a.orange{background:#ff7a1a;color:#fff}
+#mapWrap{right:14px;bottom:14px;width:190px;height:158px;padding:8px;cursor:pointer}
+#mapWrap canvas{width:100%;height:100%;border-radius:12px}
+#mapWrap small{position:absolute;left:16px;top:12px;font-size:10px;font-weight:900;letter-spacing:.18em}
+#hint{left:14px;bottom:14px;padding:10px 14px;font-size:12px;color:#333;max-width:56vw}
+#act{left:50%;bottom:96px;transform:translateX(-50%);display:none;background:#ff7a1a;color:#fff;padding:14px 22px;font-size:15px}
+#talk{right:14px;bottom:186px;display:none}
+#sub{left:50%;bottom:150px;transform:translateX(-50%);width:min(620px,92vw);padding:16px 18px;display:none}
+#sub b{font-size:12px;letter-spacing:.18em;color:#0d7a43}#sub p{font-size:17px;line-height:1.45;margin:6px 0 10px}
+#sub .row{display:flex;gap:8px;align-items:center}#prog{flex:1;height:5px;background:#e5eae5;border-radius:5px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#ff7a1a}
+#fullmap{inset:0;background:rgba(4,8,6,.72);display:none;align-items:center;justify-content:center;z-index:40}
+#fullmap .card{width:min(860px,94vw);padding:18px}#fullmap canvas{width:100%;height:min(62vh,560px);border-radius:14px}
+#fullmap h3{font-size:26px;font-weight:900;margin-bottom:10px}
+#joy{left:24px;bottom:82px;width:118px;height:118px;border-radius:50%;display:none;touch-action:none;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.65)}
+#joy i{position:absolute;left:38px;top:38px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92)}
+#driveUI{right:216px;bottom:18px;display:none;gap:10px;align-items:flex-end}
+#driveUI button{width:66px;height:66px;border-radius:50%;touch-action:none}#driveUI .pedal{height:88px;border-radius:22px}
+@media(pointer:coarse){#joy{display:block}#hint{display:none}#mapWrap{width:138px;height:116px}#obj{width:min(300px,62vw)}#obj h2{font-size:23px}#driveUI{right:162px}}
+@media(max-width:640px){#btns{max-width:44vw}button,a.btn{padding:8px 11px;font-size:12px}}
 </style></head><body>
 <div id="c"></div>
-<div id="load"><h1>ZAYA</h1><p>SYDNEY · NO.1 SATURDAY</p><div id="bar"><i></i></div><p>BUILDING SYDNEY…</p></div>
-<div class="hud panel" id="top"><b>ZAYA WORLD</b><small><span id="loc">Potts Point</span> · <span id="cd"></span></small><small>36 Bayswater Rd · Every Saturday 10PM–3AM</small></div>
+<div id="load"><h1>ZAYA</h1><p>SYDNEY'S NO.1 SATURDAY</p><div id="bar"><i></i></div><p>BUILDING SYDNEY…</p></div>
+<div class="hud card" id="obj">
+ <div class="step" id="stepTxt">STEP 1 / 7 · POTTS POINT</div>
+ <h2 id="objTitle">Go to ZAYA</h2><div class="rule"></div>
+ <p id="objBody">36 Bayswater Rd. Walk or drive to the orange beacon, enter through the front door, then speak with the manager.</p>
+ <div class="meta"><span class="pill">📍 <b id="dist">— m</b></span><span class="pill" id="cd">Next Saturday…</span><span class="pill" id="modePill">🚶 Walk</span></div>
+</div>
 <div class="hud" id="btns">
-<button id="dayBtn">☀ Day</button><button id="nightBtn" class="on">🌙 Night</button><button id="autoBtn">Auto cycle</button>
-<a class="btn" target="_blank" href="https://www.eventbrite.com.au/o/110357727151">Tickets</a>
-<a class="btn" target="_blank" href="https://wa.me/61470528741">WhatsApp</a></div>
+ <button id="dayBtn">☀ Day</button><button id="nightBtn" class="on">🌙 Night</button><button id="autoBtn">Auto</button>
+ <a class="btn orange" target="_blank" rel="noopener" href="https://www.eventbrite.com.au/o/110357727151">Tickets</a>
+ <a class="btn" target="_blank" rel="noopener" href="https://wa.me/61470528741">WhatsApp</a>
+</div>
+<div class="hud card" id="sub"><b id="subWho">MANAGER</b><p id="subTxt"></p>
+ <div class="row"><div id="prog"><i></i></div><button id="subNext" class="orange">Next</button><button id="subSkip">Finish / Skip</button></div>
+</div>
 <button class="hud" id="act">Enter car</button>
-<div class="hud panel" id="hint">WASD move/drive · Drag look · Shift run · <b>E</b> car / lift · Follow orange markers to venues</div>
-<div class="hud panel" id="map"><canvas id="mm" width="336" height="280"></canvas></div>
-<div class="hud panel" id="joy"><i></i></div>
-<div class="hud" id="pedals"><button id="brk">BRAKE</button><button id="gas">GAS</button></div>
-<script src="vendor/three.iife.min.js?v=2"></script>
-<script src="js/world.js?v=2"></script>
+<button class="hud orange" id="talk">💬 Talk</button>
+<div class="hud card" id="hint">WASD move / drive · Drag look · Shift run · <b>E</b> car · <b>T</b> talk · Free roam — Phase 1: ZAYA fully built</div>
+<div class="hud card" id="mapWrap"><small>SYDNEY</small><canvas id="mm" width="380" height="316"></canvas></div>
+<div class="hud" id="fullmap"><div class="card"><h3>Sydney — his event locations</h3><canvas id="fm" width="1000" height="640"></canvas><p style="font-size:13px;color:#555;margin:10px 0">Phase 1 sample: ZAYA is fully built. Other locations are marked plots — built one by one after your verdict.</p><button id="closeMap" class="orange">Close map</button></div></div>
+<div class="hud" id="joy"><i></i></div>
+<div class="hud" id="driveUI"><button id="steerL">◀</button><button id="steerR">▶</button><button id="brk" class="pedal">BRAKE</button><button id="gas" class="pedal orange">GAS</button></div>
+<script src="vendor/three.iife.min.js?v=3"></script>
+<script src="js/world.js?v=3"></script>
 </body></html>
