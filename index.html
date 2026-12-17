@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ZAYA Sydney — Event Locations 3D World</title>
+<meta name="description" content="Walk the real event locations: ZAYA Potts Point, ANA Double Bay, Arcade Bar, New Brighton Manly, Greenwood North Sydney, Le Montage, Doltone House Jones Bay.">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:Inter,system-ui,Arial,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s}
+#load h1{font-size:clamp(52px,12vw,120px);letter-spacing:.08em;background:linear-gradient(160deg,#fff,#cfd4d1 45%,#fff 60%,#9aa39e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#load p{color:#37e08b;letter-spacing:.35em;font-size:12px}#load .bar{width:min(320px,70vw);height:3px;background:#222}#load .bar i{display:block;height:100%;width:40%;background:#ff7a1a;animation:ld 1s infinite alternate}@keyframes ld{to{width:95%}}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:12px 14px;gap:10px}
+#brand{pointer-events:auto;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:9px 13px;backdrop-filter:blur(8px)}
+#brand b{font-size:24px;letter-spacing:.14em}#brand span{display:block;font-size:11px;color:#37e08b;letter-spacing:.18em;margin-top:2px}
+#count{pointer-events:auto;text-align:right;background:rgba(0,0,0,.55);border:1px solid rgba(255,122,26,.45);border-radius:14px;padding:9px 13px;backdrop-filter:blur(8px)}
+#count small{color:#ffb27a;letter-spacing:.2em;font-size:10px}#count b{display:block;font-size:17px;margin-top:2px}
+#places{position:absolute;left:12px;top:96px;display:flex;flex-direction:column;gap:6px;pointer-events:auto;max-height:62vh;overflow:auto}
+#places button{text-align:left;background:rgba(0,0,0,.62);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:8px 11px;font-size:12px;cursor:pointer;backdrop-filter:blur(8px)}
+#places button small{display:block;color:#9fe8c0;font-size:10px;margin-top:1px}
+#places button.on{border-color:#ff7a1a;background:rgba(60,26,0,.75)}
+#actions{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:7px;pointer-events:auto}
+#actions a,#actions button{text-align:center;text-decoration:none;background:#ff7a1a;color:#000;font-weight:700;border:0;border-radius:999px;padding:11px 18px;font-size:13px;cursor:pointer}
+#actions a.alt,#actions button.alt{background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.35)}
+#where{position:absolute;left:12px;bottom:14px;pointer-events:auto;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 13px;max-width:min(430px,72vw);backdrop-filter:blur(8px)}
+#where b{font-size:16px}#where p{font-size:12px;color:#d8e6dc;margin-top:3px;line-height:1.45}#where a{color:#37e08b}
+#map{position:absolute;right:12px;top:96px;width:118px;height:148px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:12px;pointer-events:none}
+#card{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);pointer-events:auto;background:rgba(5,12,8,.92);border:1px solid #37e08b;border-radius:16px;padding:14px 18px;text-align:center;display:none;min-width:240px}
+#card a{display:inline-block;margin-top:9px;background:#25d366;color:#000;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 16px}
+#joy{position:absolute;left:18px;bottom:118px;width:112px;height:112px;border:1px solid rgba(255,255,255,.35);border-radius:50%;pointer-events:auto;display:none;background:rgba(255,255,255,.06)}
+#joy i{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75)}
+#hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;color:#cfe8d8;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px;white-space:nowrap}
+@media(pointer:coarse){#joy{display:block}#hint{display:none}}
+@media(max-width:640px){#map{display:none}#places{top:88px}#places button{font-size:11px;padding:7px 9px}#where{display:none}#count b{font-size:13px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="load"><h1>ZAYA</h1><p>SYDNEY'S NO.1 SATURDAY</p><div class="bar"><i></i></div><small>Loading event locations…</small></div>
+<div id="hud">
+ <div id="top"><div id="brand"><b>ZAYA</b><span>EVENT LOCATIONS · 3D WORLD</span></div>
+ <div id="count"><small id="countlab">NEXT SATURDAY · 10PM–3AM</small><b id="countval">—</b></div></div>
+ <nav id="places"></nav><canvas id="map" width="118" height="148"></canvas>
+ <div id="where"></div><div id="card"></div><div id="joy"><i></i></div>
+ <div id="hint">WASD / arrows walk · drag look · tap a ZAYA booth</div>
+ <div id="actions">
+  <button id="tour">▶ Auto Tour</button>
+  <button id="sound" class="alt">♪ Beat: Off</button>
+  <a href="https://www.eventbrite.com.au/o/110357727151" target="_blank" rel="noopener">Tickets</a>
+  <a class="alt" href="https://wa.me/61470528741?text=Hi%20ZAYA%2C%20I%20want%20a%20VIP%20table%20%2F%20birthday%20enquiry" target="_blank" rel="noopener">Tables / Birthdays · WhatsApp</a>
+ </div>
+</div>
+<script src="vendor/three.iife.min.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body></html>
