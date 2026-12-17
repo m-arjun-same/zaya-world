@@ -1,5 +1,8 @@
-'use strict';
-/* ZAYA World v3 — Phase 1 sample (ZAYA only, other venues marked plots).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+/* ZAYA World v4 — Phase 1 sample (ZAYA only, other venues marked plots).
+   Proper Ara characters ported from MindCurator World (Jai's): player =
+   assets/char/driver.glb, NPCs = assets/npc/*.glb + shared motions.glb.
    Engine patterns adapted from MindCurator World (Jai's): clean road spec,
    Sample-D white UI, guided journey, manager tour, adaptive quality.
    Buildings/content are ZAYA's own, from full-view reference photos. */
@@ -149,33 +152,102 @@ VENUES.slice(1).forEach((v,i)=>{
  cyl(.18,.18,7,M.black,v.x-15,3.5,v.z+18);cyl(.18,.18,7,M.black,v.x+15,3.5,v.z+18);
  const tag=nameTag(v.n);tag.position.set(v.x,13,v.z);scene.add(tag)});
 
-/* ---------- people ---------- */
-const skinTones=[0xf2c9a4,0xd9a066,0xa9713f,0x7a4a28,0xffdcc0];
-const outfitCols=[0x111111,0xffffff,0x0d7a43,0xff7a1a,0x243b6b,0x7a1f2b,0xd9c7a7,0x333333,0x5b2a86];
+/* ---------- people: proper Ara characters (ported from MindCurator World) ----------
+   Player: driver.glb with its own Idle/Walk/Run/Open door/Board/Alight/Sit clips.
+   NPCs: Ara bodies (manager/host/DJ/bar staff/crowd) driven by shared motions.glb
+   (Idle/Walk/Talk/Talk with gestures/Wave/Point/Sit idle). No capsule/blocky people.
+   Crowd uses low-tri Ara bodies, counts scaled on mobile, mixers throttled by distance. */
+const MOBILE=matchMedia('(pointer:coarse)').matches||innerWidth<760;
+const gltfLoader=new GLTFLoader();
+const araCache=new Map();
+function loadGLB(url){if(!araCache.has(url))araCache.set(url,gltfLoader.loadAsync(url+'?v=4'));return araCache.get(url)}
+const motionsReady=loadGLB('assets/npc/motions.glb').then(g=>{const m={};for(const c of g.animations)m[c.name]=c;return m}).catch(()=>({}));
+function cloneSkinned(src){const dst=src.clone(true),bones={},made=new Map();
+ dst.traverse(o=>{if(o.isBone)bones[o.name]=o});
+ dst.traverse(o=>{if(!o.isSkinnedMesh)return;let sk=made.get(o.skeleton);
+  if(!sk){sk=new THREE.Skeleton(o.skeleton.bones.map(b=>bones[b.name]),o.skeleton.boneInverses);made.set(o.skeleton,sk)}
+  o.bind(sk,o.bindMatrix)});return dst}
+const blobTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+ const gr=g.createRadialGradient(32,32,1,32,32,32);gr.addColorStop(0,'rgba(0,0,0,.8)');gr.addColorStop(.5,'rgba(0,0,0,.4)');gr.addColorStop(1,'rgba(0,0,0,0)');
+ g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const blobGeo=new THREE.PlaneGeometry(1,1);blobGeo.rotateX(-Math.PI/2);
+const blobMat=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,toneMapped:false});
+const CROWD_MODELS=['street-man-68','street-man-33','office-staff-man-45','manager-woman'];
+const TINTS=[0xffffff,0xd8e6ff,0xffe2c4,0xc9f0d4,0xf3c6d3,0xcfc4ff,0xfff3b0,0xb8d8d8];
+const araPeople=[];let playerAraReady=null;
+const MODE_CLIP={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',talk2:'Talk with gestures',wave:'Wave',point:'Point',
+ sit:'Sit idle',dance:'Talk with gestures',dj:'Talk with gestures',work:'Talk with gestures'};
 function person(opts={}){const g=new THREE.Group();
- const skin=new THREE.MeshStandardMaterial({color:opts.skin||pick(skinTones),roughness:.65});
- const top=new THREE.MeshStandardMaterial({color:opts.top!==undefined?opts.top:pick(outfitCols),roughness:.8});
- const bot=new THREE.MeshStandardMaterial({color:opts.bottom!==undefined?opts.bottom:pick([0x16181c,0x2b3440,0xe8e4da,0x4a3428]),roughness:.85});
- const hairM=new THREE.MeshStandardMaterial({color:opts.hair||pick([0x14100c,0x3a2415,0x6b4a2a,0xd9c08a,0x222222]),roughness:.9});
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.62,4,10),top);torso.position.y=1.18;torso.castShadow=true;g.add(torso);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.27,14,12),skin);head.position.y=1.86;head.castShadow=true;g.add(head);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.285,14,10,0,Math.PI*2,0,Math.PI*.55),hairM);hair.position.y=1.9;g.add(hair);
- const mkLimb=(mat,x,y,len,r)=>{const p=new THREE.Group();p.position.set(x,y,0);const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,3,8),mat);m.position.y=-len/2-.08;m.castShadow=true;p.add(m);g.add(p);return p};
- const armL=mkLimb(skin,-.46,1.48,.52,.11),armR=mkLimb(skin,.46,1.48,.52,.11);
- const legL=mkLimb(bot,-.18,.88,.6,.14),legR=mkLimb(bot,.18,.88,.6,.14);
- [-.18,.18].forEach(x=>box(.2,.1,.34,M.black,x,.05,.05,g));
- if(opts.tag){const t=nameTag(opts.tag);t.position.y=2.55;g.add(t)}
- g.userData={armL,armR,legL,legR,head,torso,phase:rnd()*Math.PI*2};
+ const holder=new THREE.Group();g.add(holder);
+ const blob=new THREE.Mesh(blobGeo,blobMat);blob.position.y=.025;blob.scale.set(.9,1,.9);blob.renderOrder=2;g.add(blob);
+ if(opts.tag){const t=nameTag(opts.tag);t.position.y=2.35;g.add(t)}
+ const e={g,holder,blob,mode:'idle',speed:0,phase:rnd()*Math.PI*2,mixer:null,actions:{},weights:{},once:null,onceT:0,onceW:0,
+   key:opts.key||null,frame:araPeople.length%2,baseY:0};
+ g.userData.ara=e;araPeople.push(e);
+ const model=opts.model||pick(CROWD_MODELS);
+ const ready=(async()=>{try{
+   const gltf=await loadGLB(opts.player?'assets/char/driver.glb':'assets/npc/'+model+'.glb');
+   const clips=opts.player?Object.fromEntries(gltf.animations.map(c=>[c.name,c])):await motionsReady;
+   const body=cloneSkinned(gltf.scene);
+   let top=1.77;body.updateMatrixWorld(true);
+   body.traverse(o=>{if(o.name==='HeadTop_End')top=o.getWorldPosition(new THREE.Vector3()).y});
+   const H=opts.height||(1.66+rnd()*.16);body.scale.setScalar(H/Math.max(.5,top));
+   const tint=opts.tint!==undefined?opts.tint:(opts.player||opts.noTint?null:pick(TINTS));
+   body.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;o.castShadow=false;o.receiveShadow=false;
+     const mats=Array.isArray(o.material)?o.material:[o.material];
+     o.material=mats.map(m=>{let mm=m;
+       if(tint&&/outfit|shirt|tee|jeans|trousers|suit/i.test(m.name||'')){mm=m.clone();mm.color=m.color.clone().multiply(new THREE.Color(tint))}
+       if(/hair/i.test(mm.name||'')){if(mm===m)mm=m.clone();mm.transparent=true;mm.alphaTest=.08;mm.depthWrite=true}
+       else if(mm.transparent)mm.depthWrite=false;
+       mm.metalness=0;mm.envMapIntensity=.55;return mm});
+     if(!Array.isArray(o.material)&&o.material.length===1)o.material=o.material[0]});
+   holder.add(body);e.body=body;
+   e.mixer=new THREE.AnimationMixer(body);
+   for(const mode of ['idle','walk','run','talk','talk2','wave','point','sit']){let name=MODE_CLIP[mode];
+     if(opts.player&&mode==='sit')name='Sit idle (chair)';
+     const clip=clips[name];if(!clip||e.actions[mode])continue;
+     const a=e.mixer.clipAction(clip);a.play();a.setEffectiveWeight(mode==='idle'?1:0);
+     a.time=rnd()*clip.duration;e.actions[mode]=a;e.weights[mode]=mode==='idle'?1:0}
+   if(opts.player){for(const [key,name] of [['door','Open door'],['board','Board SUV (driver)'],['alight','Alight from SUV (driver)']]){
+     const clip=clips[name];if(!clip)continue;const a=e.mixer.clipAction(clip);
+     a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;e.actions[key]=a}}
+   e.ready=true;return true;
+  }catch(err){console.info('Ara character failed to load',model,err&&err.message);return false}})();
+ if(opts.player)playerAraReady=ready;
  return g}
-function animPerson(p,t,mode,speed=1){const u=p.userData,ph=u.phase;
- if(mode==='walk'){const s=Math.sin(t*7*speed+ph)*.62;u.legL.rotation.x=s;u.legR.rotation.x=-s;u.armL.rotation.x=-s*.8;u.armR.rotation.x=s*.8;p.position.y=Math.abs(Math.sin(t*7*speed+ph))*.06}
- else if(mode==='dance'){const b=Math.abs(Math.sin(t*4.6+ph));p.position.y=b*.16;
-  u.armL.rotation.z=2.4+Math.sin(t*4.6+ph)*.5;u.armR.rotation.z=-2.4-Math.cos(t*4.6+ph)*.5;
-  u.armL.rotation.x=Math.sin(t*9.2+ph)*.4;u.armR.rotation.x=-Math.sin(t*9.2+ph)*.4;
-  u.legL.rotation.x=Math.sin(t*4.6+ph)*.3;u.legR.rotation.x=-Math.sin(t*4.6+ph)*.3;p.rotation.y+=Math.sin(t*1.15+ph)*.003}
- else if(mode==='dj'){p.position.y=Math.abs(Math.sin(t*4.6))*.07;u.armL.rotation.x=-.9+Math.sin(t*9.2)*.25;u.armR.rotation.x=-.9-Math.sin(t*9.2)*.25;u.head.rotation.x=.18}
- else if(mode==='work'){u.armL.rotation.x=-.8+Math.sin(t*3.4+ph)*.45;u.armR.rotation.x=-.8-Math.sin(t*3.4+ph)*.45;p.position.y=0}
- else{u.armL.rotation.x=Math.sin(t*1.4+ph)*.08;u.armR.rotation.x=-Math.sin(t*1.4+ph)*.08;p.position.y=0}}
+function playOnce(p,key){const e=p.userData.ara,a=e&&e.actions[key];if(!a)return 0;
+ if(e.once)e.once.stop();a.reset();a.timeScale=1.15;a.play();a.setEffectiveWeight(0);
+ e.once=a;e.onceT=a.getClip().duration/1.15;return e.onceT}
+function animPerson(p,t,mode,speed=1){const e=p.userData.ara;if(!e)return;
+ e.mode=mode;e.speed=speed}
+let araFrame=0;
+function updateAra(dt,t){araFrame++;
+ for(const e of araPeople){if(!e.mixer)continue;
+  const wp=e.g.getWorldPosition(new THREE.Vector3());
+  const dist=wp.distanceTo(player.position);
+  const keyPerson=e.key==='player'||e.key==='manager'||e.key==='host'||e.key==='dj';
+  if(!keyPerson&&dist>95)continue;                       /* far crowd: no mixer cost */
+  if(!keyPerson&&dist>38&&(araFrame+e.frame)%2)continue; /* mid crowd: half rate */
+  const step=(!keyPerson&&dist>38)?dt*2:dt;
+  let want=e.mode;
+  if(want==='dance'||want==='dj'||want==='work')want='talk2'; /* same Ara clip, bounce differs */
+  if(want==='walk'&&e.speed>1.4&&e.actions.run)want='run';
+  if(!e.actions[want])want=e.actions.idle?'idle':Object.keys(e.actions)[0];
+  for(const mode in e.weights){e.weights[mode]+=((mode===want?1:0)-e.weights[mode])*Math.min(1,step*7);
+    if(e.actions[mode])e.actions[mode].setEffectiveWeight(e.weights[mode]*(1-e.onceW))}
+  if(e.once){e.onceT-=step;e.onceW+=((e.onceT>.25?1:0)-e.onceW)*Math.min(1,step*9);
+    e.once.setEffectiveWeight(e.onceW);
+    if(e.onceT<=0){e.once.stop();e.once=null;e.onceW=0}}
+  if(e.actions.walk)e.actions.walk.timeScale=clamp(e.speed/1.45,.6,2.4);
+  if(e.actions.run)e.actions.run.timeScale=clamp((e.speed*3.4)/4.2,.7,2);
+  if(e.actions.talk2)e.actions.talk2.timeScale=e.mode==='dj'?1.5:e.mode==='dance'?1.35:1;
+  e.mixer.update(step);
+  /* beat bounce for dance floor / DJ (Ara has no dance clip: gestures + bounce) */
+  if(e.mode==='dance')e.holder.position.y=Math.abs(Math.sin(t*4.6+e.phase))*.13;
+  else if(e.mode==='dj')e.holder.position.y=Math.abs(Math.sin(t*4.6))*.06;
+  else e.holder.position.y=0;
+  if(e.mode==='dance')e.holder.rotation.y=Math.sin(t*1.15+e.phase)*.35;
+  else e.holder.rotation.y=0}}
 const animated=[]; // {p,mode}
 
 /* ---------- ZAYA building (from full-view refs: corner block, balconies, black frontage) ---------- */
@@ -205,8 +277,8 @@ box(48,.5,2.4,M.black,0,5.1,Z.front+1.2,zaya); // canopy
 const queuePeople=[];
 [-7.5,7.5].forEach(x=>{for(let i=0;i<4;i++)cyl(.07,.07,1,M.chrome,x,.5,20+i*3.4,scene,8);
  const rope=cyl(.05,.05,10.4,glowMat(0x0d7a43,.4),x,.95,25.1,scene,6);rope.rotation.x=Math.PI/2});
-for(let i=0;i<11;i++){const p=person({});p.position.set((i%2?2.6:-2.6)+(rnd()-.5),0,21.5+i*1.65);p.rotation.y=Math.PI+(rnd()-.5)*.5;scene.add(p);queuePeople.push(p);animated.push({p,mode:'idle'})}
-const host=person({top:0x111111,bottom:0x111111,tag:'Door Host'});host.position.set(4.8,0,19);host.rotation.y=.4;scene.add(host);animated.push({p:host,mode:'idle'});
+for(let i=0;i<(MOBILE?8:11);i++){const p=person({});p.position.set((i%2?2.6:-2.6)+(rnd()-.5),0,21.5+i*1.65);p.rotation.y=Math.PI+(rnd()-.5)*.5;scene.add(p);queuePeople.push(p);animated.push({p,mode:'idle'})}
+const host=person({model:'office-staff-man-30',height:1.8,noTint:true,tag:'Door Host',key:'host'});host.position.set(4.8,0,19);host.rotation.y=.4;scene.add(host);animated.push({p:host,mode:'idle'});
 const beacon=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,26,20,1,true),new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));
 beacon.position.set(0,13,20);scene.add(beacon);
 
@@ -238,7 +310,7 @@ box(7,1.15,1.6,M.black,0,1.7,-24.6,interior);
  [1.2,2.5,3.8].forEach(y=>{const c=new THREE.Mesh(new THREE.CircleGeometry(.55,16),M.darkGlass);c.position.set(x,y,-25.68);interior.add(c)})});
 signPlane(24,5.4,textTex([{t:'ZAYA',size:170,y:110,spacing:20}],1200,260,'#050505','#ff8c2e',null),0,6.6,-29.1,0,interior,1.5);
 signPlane(15,3.2,textTex([{t:'WELCOME TO ZAYA',size:74,y:80}],1100,170,'#07130c','#bff0cf','#ff7a1a'),0,7.6,15.4,Math.PI,interior,.9);
-const dj=person({top:0xffffff,tag:'DJ Stevie'});dj.position.set(0,1.1,-25.8);interior.add(dj);animated.push({p:dj,mode:'dj'});
+const dj=person({model:'street-man-33',height:1.78,noTint:true,tag:'DJ Stevie',key:'dj'});dj.position.set(0,1.1,-25.8);interior.add(dj);animated.push({p:dj,mode:'dj'});
 /* light beams */
 const beams=[];
 [[-9,-22],[9,-22],[-9,2],[9,2],[0,-10]].forEach((p,i)=>{
@@ -254,7 +326,7 @@ box(.5,6.5,30,M.black,-31.2,3.25,-7,interior);
 for(let s=0;s<3;s++){box(.7,.12,29,M.chrome,-30.6,2.2+s*1.5,-7,interior,false);
  for(let i=0;i<22;i++){const b=cyl(.11,.13,.75,glowMat(pick([0xff7a1a,0x2ee66b,0xffd9a0,0x7ad0ff]),.8),-30.6,2.65+s*1.5,-20.5+i*1.25,interior,7);b.castShadow=false}}
 signPlane(18,3,textTex([{t:'ZAYA BAR',size:92,y:80,spacing:14}],1000,180,'#050505','#f5f2ea','#ff7a1a'),-30.85,7.6,-7,Math.PI/2,interior,.9);
-for(let i=0;i<4;i++){const st=person({top:0x111111,tag:i?'Bar Staff':'Bar Manager'});st.position.set(-29.6,0,-17+i*6.5);st.rotation.y=Math.PI/2;interior.add(st);animated.push({p:st,mode:'work'})}
+for(let i=0;i<4;i++){const st=person({model:i%2?'cafe-worker-woman-26':'manager-woman',height:1.7,noTint:true,tag:i?'Bar Staff':'Bar Manager'});st.position.set(-29.6,0,-17+i*6.5);st.rotation.y=Math.PI/2;interior.add(st);animated.push({p:st,mode:'work'})}
 /* EXACTLY 14 numbered VIP booths */
 const booths=[];
 function booth(n,x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;interior.add(g);
@@ -271,7 +343,7 @@ function booth(n,x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotat
  const pos=new Float32Array(42*3);for(let i=0;i<42;i++){pos[i*3]=-.7+(rnd()-.5)*.9;pos[i*3+1]=2.15+rnd()*.8;pos[i*3+2]=.55+(rnd()-.5)*.9}
  sp.geometry.setAttribute('position',new THREE.BufferAttribute(pos,3));g.add(sp);
  booths.push({n,g,spark:sp});
- for(let i=0;i<3;i++){const p=person({});p.position.set(-1.4+i*1.4,.55,-.95);p.rotation.y=(rnd()-.5)*.4;g.add(p);animated.push({p,mode:'idle'})}
+ for(let i=0;i<(MOBILE?1:2);i++){const p=person({});p.position.set(-.8+i*1.6,.25,-.95);p.rotation.y=(rnd()-.5)*.4;g.add(p);animated.push({p,mode:'sit'})}
  solid(x,z,5.4,4.2)}
 let bn=1;
 for(let i=0;i<5;i++)booth(bn++,24.5,-20+i*8.4,-Math.PI/2);       // right wall 1-5
@@ -280,16 +352,16 @@ for(let i=0;i<2;i++)booth(bn++,-15+i*30,-25.5,0);               // stage sides 1
 booth(bn++,17,10.5,Math.PI);booth(bn++,-17,10.5,Math.PI);       // lounge front 13-14
 /* lounge tables */
 [[-8,10],[8,10],[0,11.5]].forEach(p=>{cyl(1.1,1.1,.14,M.marble,p[0],.95,p[1],interior,16);cyl(.12,.16,.95,M.chrome,p[0],.48,p[1],interior,8);
- for(let i=0;i<3;i++){const a=i/3*Math.PI*2;const st=person({});st.position.set(p[0]+Math.cos(a)*1.8,0,p[1]+Math.sin(a)*1.8);st.rotation.y=-a+Math.PI/2;interior.add(st);animated.push({p:st,mode:'idle'})}});
+ for(let i=0;i<(MOBILE?2:3);i++){const a=i/3*Math.PI*2;const st=person({});st.position.set(p[0]+Math.cos(a)*1.8,0,p[1]+Math.sin(a)*1.8);st.rotation.y=-a+Math.PI/2;interior.add(st);animated.push({p:st,mode:'idle'})}});
 /* packed dance crowd */
 const crowd=[];
-for(let i=0;i<64;i++){const p=person({});p.position.set(-11.5+rnd()*23,0,-19+rnd()*21);p.rotation.y=rnd()*Math.PI*2;interior.add(p);crowd.push(p);animated.push({p,mode:'dance'})}
+for(let i=0;i<(MOBILE?26:44);i++){const p=person({});p.position.set(-11.5+rnd()*23,0,-19+rnd()*21);p.rotation.y=rnd()*Math.PI*2;interior.add(p);crowd.push(p);animated.push({p,mode:'dance'})}
 /* manager */
-const manager=person({top:0x0d7a43,bottom:0x111111,tag:'ZAYA Manager'});
-manager.position.set(6,0,12);manager.rotation.y=Math.PI;interior.add(manager);animated.push({p:manager,mode:'idle'});
+const manager=person({model:'manager-m',height:1.78,noTint:true,tag:'ZAYA Manager',key:'manager'});
+manager.position.set(6,0,12);manager.rotation.y=0;interior.add(manager);animated.push({p:manager,mode:'idle'});
 
 /* ---------- player + car ---------- */
-const player=person({top:0xffffff,bottom:0x16181c,tag:'You'});
+const player=person({player:true,height:1.77,key:'player'});
 player.position.set(0,0,52);player.rotation.y=Math.PI;scene.add(player);
 const car=new THREE.Group();scene.add(car);
 (function buildCar(){const paint=new THREE.MeshStandardMaterial({color:0x0c2e1c,roughness:.22,metalness:.65});
@@ -327,9 +399,21 @@ addEventListener('pointermove',e=>{if(!dragging)return;camYaw-=(e.clientX-lastPX
  const on=e=>{e.preventDefault();touchDrive[k]=1},off=()=>touchDrive[k]=0;
  el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off)});
 function nearCar(){return player.position.distanceTo(car.position)<5.2}
-function interact(){if(mode==='walk'&&nearCar()){mode='drive';player.visible=false;$('driveUI').style.display='flex';$('modePill').textContent='🚗 Drive'}
- else if(mode==='drive'&&Math.abs(carSpeed)<.6){mode='walk';player.visible=true;
-  player.position.set(car.position.x+Math.sin(car.rotation.y+Math.PI/2)*2.4,0,car.position.z+Math.cos(car.rotation.y+Math.PI/2)*2.4);
+let transit=null; /* {kind:'board'|'alight',t} — Ara board/alight clip, then seated / standing */
+function carSide(sign=1){return new THREE.Vector3(
+ car.position.x+Math.sin(car.rotation.y)*2.3*sign,0,car.position.z+Math.cos(car.rotation.y)*2.3*sign)}
+function seatPlayer(){scene.remove(player);car.add(player);
+ player.position.set(-.3,.52,.48);player.rotation.y=Math.PI/2;player.userData.ara.blob.visible=false; /* driver seat, facing car forward (+x) */
+ animPerson(player,0,'sit')}
+function unseatPlayer(){car.remove(player);scene.add(player);
+ const side=carSide(1);player.position.copy(side);player.rotation.y=car.rotation.y+Math.PI/2;player.userData.ara.blob.visible=true;heading=player.rotation.y}
+function interact(){if(transit)return;
+ if(mode==='walk'&&nearCar()){mode='transit';transit={kind:'board',t:0};
+  const side=carSide(1);player.position.copy(side);
+  player.rotation.y=Math.atan2(car.position.x-side.x,car.position.z-side.z);heading=player.rotation.y;
+  transit.dur=Math.max(.9,playOnce(player,'board')||1.4)}
+ else if(mode==='drive'&&Math.abs(carSpeed)<.6){mode='transit';unseatPlayer();
+  transit={kind:'alight',t:0};transit.dur=Math.max(.9,playOnce(player,'alight')||1.4);
   $('driveUI').style.display='none';$('modePill').textContent='🚶 Walk'}}
 $('act').onclick=interact;
 
@@ -360,12 +444,12 @@ const TOUR=[
  {who:'ZAYA MANAGER · STOP 3/3',x:18,z:-6,txt:'Exactly 14 numbered VIP booths around the floor. Tables and birthdays are booked on WhatsApp — tap a booth number, then message us. Doors every Saturday 10PM–3AM.'},
 ];
 let tourIdx=-1,tourTimer=0;
-function showStop(){const s=TOUR[tourIdx];$('subWho').textContent=s.who;$('subTxt').textContent=s.txt;
+function showStop(){animPerson(manager,0,'talk2');const s=TOUR[tourIdx];$('subWho').textContent=s.who;$('subTxt').textContent=s.txt;
  $('sub').style.display='block';manager.position.set(s.x,0,s.z);manager.rotation.y=Math.atan2(player.position.x-s.x,player.position.z-s.z);
  $('prog').querySelector('i').style.width=((tourIdx+1)/3*100)+'%';
  $('objTitle').textContent='Manager tour';$('objBody').textContent='Stop '+(tourIdx+1)+' of 3 — follow the manager. Finish / Skip anytime.'}
 function startTour(){if(player.position.distanceTo(manager.position)>14&&tourIdx<0)return;tourIdx=0;tourTimer=0;showStop()}
-function endTour(done){tourIdx=-1;$('sub').style.display='none';manager.position.set(6,0,12);
+function endTour(done){animPerson(manager,0,'idle');tourIdx=-1;$('sub').style.display='none';manager.position.set(6,0,12);
  if(done){$('stepTxt').textContent='STEP 1 / 7 · COMPLETE ✓';$('objTitle').textContent='ZAYA done — free roam';
   $('objBody').textContent='Phase 1 sample complete. Other locations are marked on the map and built one by one after your verdict. Explore Sydney, drive the bridge.'}}
 $('talk').onclick=startTour;
@@ -389,7 +473,7 @@ function drawMap(cv,full){const g=cv.getContext('2d'),W=cv.width,H=cv.height;
   g.beginPath();g.arc(sx(v.x),sz(v.z),full?11:7,0,7);g.fill();g.stroke();
   g.fillStyle='#111';g.font=`800 ${full?19:12}px Inter,Arial`;g.textAlign='center';
   g.fillText((i+1)+' '+v.n,sx(v.x),sz(v.z)-(full?18:12))});
- const p=mode==='drive'?car.position:player.position;
+ const p=mode==='walk'?player.position:car.position;
  g.fillStyle='#0d7a43';g.beginPath();g.arc(sx(p.x),sz(p.z),full?9:6,0,7);g.fill();
  g.strokeStyle='#fff';g.lineWidth=3;g.stroke()}
 $('mapWrap').onclick=()=>{$('fullmap').style.display='flex';drawMap($('fm'),true)};
@@ -407,10 +491,10 @@ function step(){requestAnimationFrame(step);const dt=Math.min(clock.getDelta(),.
  const strafe=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
  if(mode==='walk'){
   let mx=strafe+joyVec.x,mz=fwd-joyVec.y;const m=Math.hypot(mx,mz);
-  const run=keys.ShiftLeft||keys.ShiftRight;const sp=run?10.5:5.6;
+  const run=keys.ShiftLeft||keys.ShiftRight;const sp=run?8:3.4;
   if(m>.12){const a=Math.atan2(mx,mz)+camYaw;const vx=Math.sin(a)*sp*Math.min(1,m),vz=Math.cos(a)*sp*Math.min(1,m);
    player.position.x+=vx*dt;player.position.z+=vz*dt;heading=a;
-   animPerson(player,t,'walk',run?1.5:1)}
+   animPerson(player,t,'walk',run?2.35:1)}
   else animPerson(player,t,'idle');
   let dh=heading-player.rotation.y;while(dh>Math.PI)dh-=Math.PI*2;while(dh<-Math.PI)dh+=Math.PI*2;
   player.rotation.y+=dh*Math.min(1,dt*12);
@@ -428,10 +512,9 @@ function step(){requestAnimationFrame(step);const dt=Math.min(clock.getDelta(),.
   car.position.x=clamp(car.position.x,-760,760);car.position.z=clamp(car.position.z,-700,320);
   const cp=car.position.clone();collide(cp,1.7);car.position.x=cp.x;car.position.z=cp.z;
   car.userData.wheels.forEach((w,i)=>{w.rotation.z-=carSpeed*dt/.42;if(i<2)w.rotation.y=carSteer*.7});
-  player.position.copy(car.position);
  }
  /* camera follows action */
- const target=mode==='drive'?car.position:player.position;
+ const target=(mode==='drive'||mode==='transit')?car.position:player.position;
  const camDist=mode==='drive'?15:10.5,camH=mode==='drive'?6.2:5.2;
  const desired=V3(target.x-Math.sin(camYaw)*Math.cos(camPitch)*camDist,
    target.y+camH+Math.sin(camPitch)*camDist*.55,
@@ -439,8 +522,21 @@ function step(){requestAnimationFrame(step);const dt=Math.min(clock.getDelta(),.
  camera.position.lerp(desired,Math.min(1,dt*(mode==='drive'?3.2:5)));
  camera.lookAt(target.x,target.y+2.1,target.z);
  sun.target.position.copy(target);
+ /* car board/alight transit (never stuck: timed) */
+ if(mode==='transit'&&transit){transit.t+=dt;
+   if(transit.t>=transit.dur){if(transit.kind==='board'){seatPlayer();mode='drive';
+      $('driveUI').style.display='flex';$('modePill').textContent='🚗 Drive'}
+     else{mode='walk';animPerson(player,t,'idle')}transit=null}}
+ /* door clip when crossing ZAYA doorway */
+ if(mode==='walk'&&Math.abs(player.position.x)<3.2&&player.position.z>14.2&&player.position.z<17.8){
+   if(!player.userData.doorCd||t>player.userData.doorCd){player.userData.doorCd=t+4;playOnce(player,'door')}}
+ /* host waves as you arrive at the door */
+ if(mode==='walk'&&player.position.distanceTo(host.position)<7)animPerson(host,t,'wave');
  /* people + fx */
- for(const a of animated)animPerson(a.p,t,a.mode);
+ for(const a of animated)if(a.p!==host)animPerson(a.p,t,a.mode);
+ if(!(mode==='walk'&&player.position.distanceTo(host.position)<7))animPerson(host,t,'idle');
+ if(tourIdx>=0)animPerson(manager,t,'talk2');
+ updateAra(dt,t);
  booths.forEach((b,i)=>{b.spark.material.opacity=.55+Math.abs(Math.sin(t*7+i*2.1))*.45;b.spark.rotation.y=t*2+i});
  beacon.rotation.y=t*.8;beacon.position.y=13+Math.sin(t*2)*.5;
  water.position.y=.02+Math.sin(t*.7)*.03;
@@ -460,4 +556,5 @@ function step(){requestAnimationFrame(step);const dt=Math.min(clock.getDelta(),.
  renderer.render(scene,camera)}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 drawMap($('mm'),false);step();
-setTimeout(()=>{const l=$('load');l.style.opacity='0';setTimeout(()=>l.remove(),700)},450);
+Promise.race([playerAraReady||Promise.resolve(),new Promise(r=>setTimeout(r,7000))]).then(()=>{
+ const l=$('load');if(l){l.style.opacity='0';setTimeout(()=>l.remove(),700)}});

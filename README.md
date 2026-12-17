@@ -1,4 +1,4 @@
-# ZAYA World v3 — Phase 1 sample
+# ZAYA World v4 — Phase 1 sample
 MindCurator-standard rebuild, plan order one by one. Phase 1: connected Sydney
 skeleton (harbour, bridge, clean roads, districts) with ZAYA Potts Point fully
 built — giant marble sign, queue/host, palm-ceiling interior, DJ Stevie, long
@@ -13,3 +13,9 @@ light beams) rebuilt in own code; no code/assets copied.
 Honesty: ZAYA new interior is not public before 19 Dec 2026 opening; built
 from same-address floor plan + old Double Bay ZAYA look. No invented
 prices/capacity/dress code. WhatsApp +61 470 528 741.
+
+v4: proper Ara characters ported from MindCurator World (Jai's own repo,
+credited): player = assets/char/driver.glb (Idle/Walk/Run/Open door/
+Board/Alight/Sit), manager/host/DJ/bar staff/crowd/queue/booth guests =
+Ara NPC bodies + shared motions.glb. No capsule people. Crowd counts
+scaled on mobile, NPC mixers throttled by distance for smoothness.
