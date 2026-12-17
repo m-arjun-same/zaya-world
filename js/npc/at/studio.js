@@ -1,5 +1,5 @@
 /* ZAYA people: manager by the door, DJ Stevie at stage, bar staff, booth guests (Ara models). */
-import { hostScene } from './_host.js?v=6';
+import { hostScene } from './_host.js?v=7';
 export default (ctx) => hostScene(ctx, { id: 'studio', far: 11, ask: 4.5, fy: 0.02, room: [-14, 14, -11, 11],
   manager: { model: 'manager-m', name: 'Manager', post: [6.5, 9.2], door: [8, 11], height: 1.78 },
   stops: [

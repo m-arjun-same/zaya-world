@@ -3,18 +3,18 @@
    are they. One place at a time, so a phone only ever holds one room of people. What each place holds is in js/npc/at/<id>.js.
    This file also looks after what the player carries: a cup or a plate in his hand, the sips and bites, by hand over his clips.
    The page gets three things from here: update(dt) each frame, hint() (what the one key would do), act() (do it). */
-import { tags } from './tags.js?v=6';
-import { bar, hush } from './brain.js?v=6';
+import { tags } from './tags.js?v=7';
+import { bar, hush } from './brain.js?v=7';
 import * as THREE from 'three';
-import { createPeople, rigOf, armTo, palmOf, palmFor, holdIn, easeHand, CANCEL } from './people.js?v=6';
-import { mouthfuls, HOLD } from './acts.js?v=6';
+import { createPeople, rigOf, armTo, palmOf, palmFor, holdIn, easeHand, CANCEL } from './people.js?v=7';
+import { mouthfuls, HOLD } from './acts.js?v=7';
 export { mouthfuls };
-import { createVoice } from './voice.js?v=6';
-import { createCrowd } from './crowd.js?v=6';
-import { createCompany } from './company.js?v=6';
-import { createStaff } from './staff.js?v=6';
-import { createCommute } from './commute.js?v=6';
-import { team } from '../team.js?v=6';
+import { createVoice } from './voice.js?v=7';
+import { createCrowd } from './crowd.js?v=7';
+import { createCompany } from './company.js?v=7';
+import { createStaff } from './staff.js?v=7';
+import { createCommute } from './commute.js?v=7';
+import { team } from '../team.js?v=7';
 
 const SCENES = { studio: 1, understand: 1, build: 1, 'go-live': 1, 'free-sample': 1, quote: 1, handover: 1 };
 /* what is finished is on for everyone; the rest (the counter, the food, the other people) on unless ?life=min */

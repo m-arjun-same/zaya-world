@@ -1,7 +1,7 @@
 /* ZAYA World — the people who work for him. Anyone he offers a job to and who says yes is kept here, in this
    browser only (localStorage), so they still know it after a reload. At most MAX; he can let anyone go from the Team panel.
    Also kept: who has been told that he is the founder of ZAYA (people in the street learn it only from him). */
-const LS = 'mcw.team.v1', MAX = 6;
+const LS = 'zaya.team.v1', MAX = 6;
 /* the work he can give them: keeping a door, keeping his house, helping in the cafe (what each does is in js/npc/staff.js) */
 export const JOBS = { home: 'Keep the door at your home', house: 'Keep house in your home', build: 'Keep the door at the Build building', cafe: 'Help in the cafe at Build', desk: 'Work at a desk in the Quote office', deskA: 'Work at a desk in the Approval office' };
 /* a desk in any of the other buildings that has an office: a free chair at a table there is found when its inside stands (js/npc/staff.js) */

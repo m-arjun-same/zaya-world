@@ -126,7 +126,7 @@ export function safeRoadPoint(x, z, roadSD) {
 }
 
 /* ---------- mute + clean view: small persisted/toggled states ---------- */
-export const MUTE_KEY = 'mcw.muted.v1';
+export const MUTE_KEY = 'zaya.muted.v1';
 export function readMuted(storage) {
   try { return !!(storage && storage.getItem(MUTE_KEY) === '1'); } catch (e) { return false; }
 }

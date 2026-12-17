@@ -5,7 +5,7 @@
    ?choose   the start screen offers the two, the one kept in this browser marked; the choice is kept and a reload comes back as it.
              (With ?client or ?ceo as well, that one is who he is now; choosing the other opens the address again without it.)
    None:     the same choice on the plain address, the one kept in this browser marked (the CEO if none was kept). */
-const KEY = 'mcw.who.v1';
+const KEY = 'zaya.who.v1';
 let qs; try { qs = new URLSearchParams(location.search); } catch (e) { qs = new URLSearchParams(''); }
 const kept = () => { try { return localStorage.getItem(KEY) === 'client' ? 'client' : 'ceo'; } catch (e) { return 'ceo'; } };
 /* said on the screen (and, with ?dbg, a standing line of how he is): made here, in a file that is always loaded, so that neither depends on the client's own files having come */

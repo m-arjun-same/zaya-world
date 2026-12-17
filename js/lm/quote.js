@@ -1,5 +1,5 @@
 /* Le Montage — marked plot only (Phase 1, plan one by one). No fake building. */
-import { kit, plaque, letters, tree, planter, bench, V } from '../kit.js?v=6';
+import { kit, plaque, letters, tree, planter, bench, V } from '../kit.js?v=7';
 export const inside = { yMax: 9 };
 export default async function ({ env, M }, G) {
   const K = kit(M);

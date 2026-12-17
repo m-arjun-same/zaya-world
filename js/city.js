@@ -2,11 +2,11 @@
    street lighting and the surrounding buildings. Flat site, real-world metres, world-space UVs so the
    photo textures keep their true scale everywhere. */
 import * as THREE from 'three';
-import { merge as mergeGeometries } from './env.js?v=6';
-import { buildBlocks } from './blocks.js?v=6';
+import { merge as mergeGeometries } from './env.js?v=7';
+import { buildBlocks } from './blocks.js?v=7';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { boxM, materials, plaque } from './kit.js?v=6';
-import { solids } from './solids.js?v=6';
+import { boxM, materials, plaque } from './kit.js?v=7';
+import { solids } from './solids.js?v=7';
 export { boxM };
 
 export const SITE = {
@@ -31,12 +31,12 @@ function stop(id, name, step, arm, along, w, d, o) {
 }
 SITE.STOPS = [
   { id: 'studio', name: 'ZAYA', step: -1, x: 0, z: -52, th: Math.PI, arm: 'N', along: 52, lat: 0, turn: true, quiet: true },
-  stop('understand', 'ANA', 0, 'W', 80, 36, 26),
-  stop('build', 'Arcade Bar', 1, 'E', 80, 36, 26),
-  stop('go-live', 'New Brighton Hotel', 2, 'S', 110, 52, 30),
-  stop('free-sample', 'Greenwood Hotel', 3, 'W', 150, 36, 26),
-  stop('quote', 'Le Montage', 4, 'E', 150, 44, 30),
-  stop('handover', 'Doltone House', 5, 'S', 190, 52, 30)
+  stop('understand', 'ANA', 0, 'W', 80, 36, 26, { quiet: true }),
+  stop('build', 'Arcade Bar', 1, 'E', 80, 36, 26, { quiet: true }),
+  stop('go-live', 'New Brighton Hotel', 2, 'S', 110, 52, 30, { quiet: true }),
+  stop('free-sample', 'Greenwood Hotel', 3, 'W', 150, 36, 26, { quiet: true }),
+  stop('quote', 'Le Montage', 4, 'E', 150, 44, 30, { quiet: true }),
+  stop('handover', 'Doltone House', 5, 'S', 190, 52, 30, { quiet: true })
 ];
 /* only the places whose building is finished are open; the rest join as they are built */
 SITE.OPEN = ['studio', 'understand', 'build', 'go-live', 'free-sample', 'quote', 'handover'];

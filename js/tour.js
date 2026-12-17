@@ -7,9 +7,9 @@
    and gate) is kept in this browser. Free roam, teleport and the mode bar
    keep working; they just do not advance the journey out of order. */
 import * as THREE from 'three';
-import { TOUR_STEPS, cleanState, currentStep, currentIndex, gate, isComplete, talkCap, startTalk, talkStatus, finishTalk, createAuto, autoEvent, autoResume, AUTO_TALK_CAP, autoPathWorld, walkStep, createDriver, easeAngle, clamp } from './tour-logic.js?v=6';
+import { TOUR_STEPS, cleanState, currentStep, currentIndex, gate, isComplete, talkCap, startTalk, talkStatus, finishTalk, createAuto, autoEvent, autoResume, AUTO_TALK_CAP, autoPathWorld, walkStep, createDriver, easeAngle, clamp } from './tour-logic.js?v=7';
 
-const KEY = 'mcw-tour-v1';
+const KEY = 'zaya-tour-v1';
 export function createTour(env, stops, onAdvance, hooks) {
   let state = { done: [], stage: 'go' };
   try { state = cleanState(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) { /* fresh */ }
@@ -31,7 +31,7 @@ export function createTour(env, stops, onAdvance, hooks) {
   fin.innerHTML = '<div class="tf-confetti" aria-hidden="true">' + '<i></i>'.repeat(36) + '</div>' +
     '<div class="tf-card" role="dialog" aria-label="Journey complete">' +
     '<p class="tf-k">ZAYA Sydney · Journey complete</p>' +
-    '<h2>All 13 places.<br>One road.</h2><div class="tf-rule"></div>' +
+    '<h2>All 7 places.<br>One Sydney.</h2><div class="tf-rule"></div>' +
     '<p class="tf-lead">You walked the whole studio — from first understanding to after-care. ' +
     'Here is your proposal summary:</p>' +
     '<ol class="tf-steps">' + TOUR_STEPS.map((s) => '<li><b>' + s.name + '</b><span>' + s.task + '</span></li>').join('') + '</ol>' +
@@ -162,7 +162,7 @@ export function createTour(env, stops, onAdvance, hooks) {
     el('.tr-k').textContent = auto.on && cur ? 'Auto Tour ON · Step ' + (n + 1) + ' of ' + TOUR_STEPS.length + ' · ' + ({ getcar: 'Getting car', drive: (autoSub.startsWith('rev') ? 'Reversing out, then driving to ' : 'Driving to ') + cur.name, park: 'Parking at ' + cur.name, enter: 'Entering ' + cur.name, manager: 'Going to the manager', speak: 'Speaking', exit: 'Exiting ' + (autoExitStep ? autoExitStep.name : cur.name), return: 'Returning to car' }[auto.phase] || auto.phase)
       : cur ? 'Your journey · Step ' + (n + 1) + ' of ' + TOUR_STEPS.length
       : 'Your journey · Complete';
-    el('.tr-name').textContent = !cur ? 'All 13 places visited'
+    el('.tr-name').textContent = !cur ? 'All 7 places visited'
       : justDone && Date.now() - justDoneAt < 6000 && justDone.id !== cur.id
         ? 'Done · Next: ' + cur.name
       : stage === 'go' ? 'Go to ' + cur.name

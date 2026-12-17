@@ -2,7 +2,7 @@
    one small versioned record): where the car stands, whether you were on foot and where (which floor), the time of day,
    which places you have been to, and what you were carrying. A reload puts you back there, standing, not at the start.
    "Start again" (on the start screen and on the plan) or ?fresh in the address forgets it. Nothing leaves the browser. */
-const KEY = 'mcw.save.v1', VER = 1, r2 = (v) => Math.round(v * 100) / 100;
+const KEY = 'zaya.save.v1', VER = 1, r2 = (v) => Math.round(v * 100) / 100;
 export function createResume({ drive, foot, day, life, places, lifts, vehicles }) {
   let saved = null, on = false, acc = 0, hold = null, veil = null, how = null;
   try { if (/[?&]fresh\b/.test(location.search)) localStorage.removeItem(KEY); else saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
