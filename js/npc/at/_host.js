@@ -4,15 +4,15 @@
    people at work: seated at a desk, typing on a laptop made here, looking up when you come near.
    cfg = { id, fy, room: [x0, x1, z0, z1], manager: { model, name, post: [x, z], door: [x, z], height },
            stops: [{ key, path: [[x, z]...], at: [x, z], lookY }], desks: [{ model, chair: [x, z], face, top, height }] } */
-import { tags } from '../tags.js?v=10';
+import { tags } from '../tags.js?v=11';
 import * as THREE from 'three';
-import { CANCEL, armTo } from '../people.js?v=10';
-import { FULL } from '../life.js?v=10';
-import { brain, caption, bar, speak as aloud, mind, noAnswer, hush } from '../brain.js?v=10';
-import { embody } from '../mindbody.js?v=10';
-import { lifts } from '../../lift.js?v=10';
-import { days } from '../days.js?v=10';
-import { managerTalk, managerTour } from '../../tour-logic.js?v=10';
+import { CANCEL, armTo } from '../people.js?v=11';
+import { FULL } from '../life.js?v=11';
+import { brain, caption, bar, speak as aloud, mind, noAnswer, hush } from '../brain.js?v=11';
+import { embody } from '../mindbody.js?v=11';
+import { lifts } from '../../lift.js?v=11';
+import { days } from '../days.js?v=11';
+import { managerTalk, managerTour } from '../../tour-logic.js?v=11';
 
 const V = THREE.Vector3;
 
@@ -21,7 +21,7 @@ const HER = ['Ananya', 'Kavya', 'Nisha', 'Farah', 'Aditi', 'Lakshmi', 'Priya', '
 const ORDER = ['studio', 'understand', 'free-sample', 'quote', 'approval', 'showroom', 'packages', 'go-live', 'handover', 'after-care', 'papers', 'contact'];
 const DESK_HER = ['Asha', 'Ritu', 'Tara', 'Zoya', 'Neha', 'Isha'], DESK_HIM = ['Dev', 'Sameer', 'Varun', 'Kiran', 'Amit', 'Yash'];
 
-export async function hostScene({ env, host, place, people, voice, player, solids, life, day: clock, foot }, cfg) {
+export async function hostScene({ env, host, place, people, voice, player, solids, life, day: clock, foot, q }, cfg) {
   const fy = cfg.fy, ID = cfg.id, R = cfg.room, G = new THREE.Group(); G.userData.ghost = true; host.add(G);
   const pl = new V(), eye = new V(), _w = new V(), _v = new V(); let alive = true, t = 0;
   const own = [];
@@ -32,7 +32,7 @@ export async function hostScene({ env, host, place, people, voice, player, solid
 
   /* a desk on another floor (d.far) gets its person when the visitor starts up towards it, not before */
   /* after hours the desks are empty: the people who work at them have gone home; whoever runs the place is still here */
-  const day = window.MCW && MCW.day, allDesks = FULL && !(day && !day.work) ? (cfg.desks || []) : [], desks = allDesks.filter((d) => !d.far), later = allDesks.filter((d) => d.far);
+  const day = window.MCW && MCW.day, allDesks = FULL && (cfg.always || !(day && !day.work)) ? (cfg.desks || []) : [], desks = allDesks.filter((d) => !d.far), later = allDesks.filter((d) => d.far);
   const got = await Promise.all([people.spawn({ model: mc.model, host: G, height: mc.height || 1.76 })].concat(desks.map((d) => people.spawn({ model: d.model, host: G, height: d.height || 1.7 }))));
   if (!alive) { for (const p of got) p.dispose(); return { tick() {}, hint: () => '', act: () => false, dispose() {} }; }
   const M = got[0], staff = got.slice(1), ring = solids.circle(0, 0, 0.3); M.blocked = near; M.wall = (x, z) => { host.localToWorld(_w.set(x, M.pos.y + 0.6, z)); return !!(place.vox && (place.vox.solid(_w.x, _w.y, _w.z) || place.vox.solid(_w.x, _w.y - 0.35, _w.z))); }; M.place(POST[0], fy, POST[2], doorYaw);
@@ -118,6 +118,32 @@ export async function hostScene({ env, host, place, people, voice, player, solid
       P.reach('R', kR[0] + r[0] * 0.03 * Math.sin(a * 0.31) * burst, d.top + 0.034 + 0.006 * Math.max(0, Math.sin(a)) * burst, kR[1] + r[1] * 0.03 * Math.sin(a * 0.31) * burst);
       P.reach('L', kL[0] + r[0] * 0.03 * Math.sin(a * 0.27 + 1) * burst, d.top + 0.034 + 0.006 * Math.max(0, Math.sin(a + 2.1)) * burst, kL[1] + r[1] * 0.03 * Math.sin(a * 0.27 + 1) * burst); } }; };
   const typists = staff.map((P, i) => typist(P, desks[i]));
+  /* a venue crowd at posts (ZAYA): dancers, booth guests, bar/DJ/host staff. No laptops, present day and night
+     when cfg.always. Mobile keeps the core posts (lite entries dropped) for smoothness. */
+  const crowd = [];
+  if (FULL && cfg.crowd && cfg.crowd.length) {
+    const mobile = !!(q && q.mobile) || (typeof innerWidth !== 'undefined' && innerWidth < 700);
+    const posts = cfg.crowd.filter((c) => !(mobile && c.lite));
+    Promise.all(posts.map((c) => people.spawn({ model: c.model, host: G, height: c.height || 1.72, tint: c.tint }).then((P) => {
+      if (!alive) { P.dispose(); return; }
+      got.push(P); P.seated = !!c.seated; P.loop = c.loop || 'idle';
+      P.place(c.x, c.y == null ? fy : c.y, c.z, c.face || 0);
+      if (c.reach) P.reach(c.side || 'R', c.reach[0], c.reach[1], c.reach[2]);
+      if (c.carry) P.carry(c.side || 'R', c.carry[0], c.carry[1], c.carry[2]);
+      crowd.push({ P, c, y0: c.y == null ? fy : c.y, th0: c.face || 0, ph: Math.random() * 9, acc: 0 });
+    }).catch((e) => { if (e !== CANCEL) console.error(e); }))).catch(() => {});
+  }
+  function crowdTick(dt) {
+    for (const s of crowd) {
+      const d = Math.hypot(s.P.pos.x - pl.x, s.P.pos.z - pl.z);
+      s.acc += dt;
+      const step = d > 20 ? 0.12 : d > 12 ? 0.05 : 0;   /* far crowd updates in slices, near crowd every frame */
+      if (s.acc < step) continue;
+      const h = s.acc; s.acc = 0; s.P.tick(h);
+      if (s.c.bounce) { const b = Math.abs(Math.sin(t * 4.6 + s.ph)); s.P.pos.y = s.y0 + b * 0.055; s.P.th = s.th0 + Math.sin(t * 2.3 + s.ph) * 0.22; }
+      if (s.c.name) tags.body(s.c.name, s.P, host, { role: s.c.role || '', who: { name: s.c.name, hear: () => {} }, where: 'inside ' + (place.name || ID), amid: true });
+    }
+  }
   /* closing time with the visitor still in the building: each of them shuts the laptop, gets up, and goes; by the door if the
      way to it is clear, otherwise once the visitor is looking elsewhere. Nobody vanishes while watched. */
   let left = false; const _n = new V(); const _bw = new V();
@@ -341,7 +367,7 @@ export async function hostScene({ env, host, place, people, voice, player, solid
   }
   return { dbg: { M, staff, G, E, typists, why: () => ({ room: inRoom(), pl: [pl.x, pl.y, pl.z].map((v) => +v.toFixed(2)), team: team().map((q) => q.name), free: freeSeats().length, think: E.thinking, m: [wasOut, M.seated, E.inLift, touring, +M.pos.y.toFixed(2), M.has('Sit down'), M.has('Stand up')], typ: typists.map((sx) => [!!sx.off, !!sx.d.stand, sx.d.fy, sx.P.has('Sit down'), !!sx.busy]), later: later.length }) },
     tick(dt) { t += dt; pl.copy(player.w); host.worldToLocal(pl); if (!inRoom()) tourDone = false; eye.set(pl.x, pl.y + (player.seated ? 1.2 : 1.55), pl.z);
-      { const o = life.company.has(CID); if (o !== wasOut) { wasOut = o; M.show(!o); ring.off = o; if (!o) { M.look = null; M.loop = 'idle'; M.place(POST[0], fy, POST[2], doorYaw); after = true; } } if (!o) { managerTick(dt); if (!life.company.has(CID)) { E.tick(dt); M.tick(dt); } } } if (later.length) wake(); if (!left && !meet && day && !day.work && typists.length) { left = true; typists.forEach(leave); } for (const s of typists) { s.tick(dt); s.P.tick(dt); }
+      { const o = life.company.has(CID); if (o !== wasOut) { wasOut = o; M.show(!o); ring.off = o; if (!o) { M.look = null; M.loop = 'idle'; M.place(POST[0], fy, POST[2], doorYaw); after = true; } } if (!o) { managerTick(dt); if (!life.company.has(CID)) { E.tick(dt); M.tick(dt); } } } if (later.length) wake(); if (!left && !meet && !cfg.always && day && !day.work && typists.length) { left = true; typists.forEach(leave); } for (const s of typists) { s.tick(dt); s.P.tick(dt); } crowdTick(dt);
       if (meet) for (const q of meet.who) if (q.E) q.E.tick(dt);
       shakeTick(dt); if (hl.visible) { const k = 1 + 0.12 * Math.sin(t * 5); hl.scale.setScalar(k); } if (insp && (wasOut || E.minded)) { insp.stop = true; insp.quiet = true; }
       if (!wasOut) { _w.copy(M.pos); host.localToWorld(_w); ring.x = _w.x; ring.z = _w.z; } deskTalk(); if (voice.busy) voice.volume(1.25 - dM() / 9); },

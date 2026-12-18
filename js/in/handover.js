@@ -1,7 +1,7 @@
 /* Doltone House plot interior: open pavilion, host stands here. */
 import * as THREE from 'three';
-import { kit, materials } from '../kit.js?v=10';
-import { roomMats, settle, room } from '../inkit.js?v=10';
+import { kit, materials } from '../kit.js?v=11';
+import { roomMats, settle, room } from '../inkit.js?v=11';
 export default async function ({ env, M: M0 }, host) {
   const G = new THREE.Group(); const { M, own } = roomMats(M0);
   const K = kit(M);
