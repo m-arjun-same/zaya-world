@@ -177,7 +177,7 @@ export const easeAngle=(cur,want,k,dt)=>cur+angDiff(want,cur)*(1-Math.exp(-k*dt)
 export const AUTO_PATHS={
   'studio':[[8,26],[8,20],[8,15.5],[8,12.5],[6.5,10.5]],
   'understand':[[0,15],[0,11.5],[0,9],[1.4,8.5]],
-  'build':[[0,11],[0,7],[0,3],[0,0]],
+  'build':[[0,15],[0,11.5],[0,9.5],[1.4,8.8]],
   'go-live':[[0,13],[0,8],[0,4],[0,0]],
   'free-sample':[[0,11],[0,7],[0,3],[0,0]],
   'quote':[[0,11],[0,7],[0,3],[0,0]],
@@ -462,7 +462,7 @@ export const AUTO_TALK_CAP = 95;   /* Auto manager tour: greet + 3 stops, timer-
 export const MANAGER_TALK = {
   studio: ['Welcome to ZAYA Sydney, Sydney\u2019s No.1 Saturday destination.','We are at 36 Bayswater Rd, Potts Point, every Saturday 10 PM to 3 AM.','Afro House, House and Euro anthems, with 14 VIP booths and premium bottle service.','Next, we visit ANA in Double Bay, our old home.'],
   understand: ['Welcome to ANA, 53 Cross St, Double Bay. This was ZAYA\u2019s home.','Sixteen months of sold-out Saturdays ran in this room, dining by day, dancing by night.','The last dance here was 3 October 2026, before the move to Potts Point.','Next, we visit Arcade Bar in the city.'],
-  build: ['This is Arcade Bar and Club, 16 O\u2019Connell St.','Stevie\u2019s Club Santanna European club night runs here.','This building is marked for its phase.','Next, New Brighton Hotel in Manly.'],
+  build: ['Welcome to Arcade Bar and Club, 16 O\u2019Connell St, in the city.','Stevie\u2019s Club Santanna European club night runs in this heritage hall.','Three levels: dance floor and island bar, mezzanine, and the upper club, by lift or stairs.','Next, we visit the New Brighton Hotel in Manly.'],
   'go-live': ['This is the New Brighton Hotel, 71 The Corso, Manly.','Soho Manly runs on Level 3, the old Shark Bar.','This building is marked for its phase.','Next, Greenwood Hotel in North Sydney.'],
   'free-sample': ['This is Greenwood Hotel, 36 Blue St, North Sydney.','Elite Events U18s has held events here.','This building is marked for its phase.','Next, Le Montage in Lilyfield.'],
   quote: ['This is Le Montage, 38 Frazer St, Lilyfield.','Stevie led the events team here with Navarra Group.','This building is marked for its phase.','Next, Doltone House at Jones Bay Wharf.'],
@@ -486,7 +486,10 @@ export const MANAGER_TOUR = {
     { title: 'Dining room', client: [-1.3, 0.2], line: 'Look at the dining room. White sculpted arches, leather banquettes and rattan pendants, exactly as ANA was.' },
     { title: 'The bar', client: [4.3, -5.4], line: 'This is the timber-slat bar, with arched backlit bottle shelves. Bottle service ran from here all night.' },
     { title: 'DJ end', client: [-3.9, -4.6], line: 'And the DJ end. Sixteen months of sold-out Saturdays, ending with the last dance on 3 October 2026.' }],
-  build: [{ title: 'Arcade plot', client: [0, 2], line: 'Arcade Bar is marked here. Its building comes in its phase.' }],
+  build: [
+    { title: 'Dance floor & DJ', client: [-0.6, 0.6], line: 'Look at the dance floor and DJ stage. Club Santanna, Stevie\u2019s European club night, fills this hall.' },
+    { title: 'Island bar', client: [1.9, -3.2], line: 'This is the long island bar, backlit bottles on both sides, under the big heritage pendants.' },
+    { title: 'Lift & levels', client: [11.4, -5.6], line: 'Here is the lift. Ride it, or take the stairs, to the mezzanine and the upper club level.' }],
   'go-live': [{ title: 'New Brighton plot', client: [0, 2], line: 'New Brighton Hotel is marked here. Its building comes in its phase.' }],
   'free-sample': [{ title: 'Greenwood plot', client: [0, 2], line: 'Greenwood Hotel is marked here. Its building comes in its phase.' }],
   quote: [{ title: 'Le Montage plot', client: [0, 2], line: 'Le Montage is marked here. Its building comes in its phase.' }],

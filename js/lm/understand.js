@@ -3,8 +3,8 @@
    glass bands behind stone piers, black-framed glass ground pavilion, stone ANA sign wall
    with water feature, gold queue stanchions, rug runner, planters. Interior: js/in/understand.js. */
 import * as THREE from 'three';
-import { kit, plaque, letters, screen, tree, planter, bench, bollard, V } from '../kit.js?v=12';
-import { swingDoors } from '../inkit.js?v=12';
+import { kit, plaque, letters, screen, tree, planter, bench, bollard, V } from '../kit.js?v=13';
+import { swingDoors } from '../inkit.js?v=13';
 
 const doors = [];
 export const inside = { yMax: 13, tick(dt, who, onFoot) { for (const d of doors) d.tick(dt, who, onFoot); } };

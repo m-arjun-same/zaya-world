@@ -5,10 +5,10 @@
    How many: three on the low tier, six on the middle, nine on the high. Their bodies and clips are fetched once the drive
    has begun, not with the page. */
 import * as THREE from 'three';
-import { tags } from './tags.js?v=12';
-import { days } from './days.js?v=12';
-import { CANCEL, handFrame } from './people.js?v=12';
-import { brain, mind, speak as aloud, caption, bar, noAnswer } from './brain.js?v=12';
+import { tags } from './tags.js?v=13';
+import { days } from './days.js?v=13';
+import { CANCEL, handFrame } from './people.js?v=13';
+import { brain, mind, speak as aloud, caption, bar, noAnswer } from './brain.js?v=13';
 
 const Y = 0.15, STEP = 2.5, A0 = 30.5, A1 = 322;
 const ARMS = [[-1, 0], [1, 0], [0, 1]];
