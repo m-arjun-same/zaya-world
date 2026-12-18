@@ -6,8 +6,8 @@
    Manager aisle door -> screen -> bar -> courtyard stage kept clear.
    Day: daylight through arched windows; night: warm/pink event glow. */
 import * as THREE from 'three';
-import { kit, screen, plaque, V } from '../kit.js?v=15';
-import { roomMats, furniture, fittings, settle, room, cloth } from '../inkit.js?v=15';
+import { kit, screen, plaque, V } from '../kit.js?v=16';
+import { roomMats, furniture, fittings, settle, room, cloth } from '../inkit.js?v=16';
 
 const GY = 0.12;
 export default async function ({ env, M: M0 }, host) {

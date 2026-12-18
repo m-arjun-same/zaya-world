@@ -1,7 +1,7 @@
 /* ANA Double Bay people: manager by the door, door host + queue outside, bar staff, DJ,
    servers, seated diners on banquettes/tables, dancers at the DJ end (Ara models).
    Present day and night (always); lite posts drop on mobile. Aisle x -1..2.6 kept clear. */
-import { hostScene } from './_host.js?v=15';
+import { hostScene } from './_host.js?v=16';
 
 const MODELS = ['street-woman-24', 'street-man-33', 'office-staff-woman-28', 'office-staff-man-30'];
 const crowd = [

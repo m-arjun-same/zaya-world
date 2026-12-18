@@ -180,7 +180,7 @@ export const AUTO_PATHS={
   'build':[[0,15],[0,11.5],[0,9.5],[1.4,8.8]],
   'go-live':[[0,16],[0,11.5],[0,9.5],[1.4,8.8]],
   'free-sample':[[0,15],[0,11.5],[0,6],[0,0.5],[0,-1.2],[1.3,-3.2]],
-  'quote':[[0,11],[0,7],[0,3],[0,0]],
+  'quote':[[6.8,16],[6.8,12.8],[4.5,10.6],[0.8,9.6],[1.2,8.0]],
   'handover':[[0,13],[0,8],[0,4],[0,0]],
 };
 /* local path -> world points, using the landmark transform of
@@ -465,7 +465,7 @@ export const MANAGER_TALK = {
   build: ['Welcome to Arcade Bar and Club, 16 O\u2019Connell St, in the city.','Stevie\u2019s Club Santanna European club night runs in this heritage hall.','Three levels: dance floor and island bar, mezzanine, and the upper club, by lift or stairs.','Next, we visit the New Brighton Hotel in Manly.'],
   'go-live': ['Welcome to the New Brighton Hotel, 71 The Corso, Manly, built in 1926.','Soho Manly, Manly\u2019s premium dance event, runs on Level 3, the old Shark Bar.','Take the lift or the stairs: Balcony Bar, Function Level, then Shark Bar at the top.','Next, Greenwood Hotel in North Sydney.'],
   'free-sample': ['Welcome to Greenwood Hotel, 36 Blue St, North Sydney.','Elite Events U18s, Sydney\u2019s biggest U18s dance event, has held events here.','Sandstone hall, picket-fence courtyard, stage and dance floor under the string lights.','Next, Le Montage in Lilyfield.'],
-  quote: ['This is Le Montage, 38 Frazer St, Lilyfield.','Stevie led the events team here with Navarra Group.','This building is marked for its phase.','Next, Doltone House at Jones Bay Wharf.'],
+  quote: ['Welcome to Le Montage, 38 Frazer St, Lilyfield.','Stevie led the events team here with Navarra Group.','A grand ballroom: banquet tables, chandeliers, stage and dance floor, with a mezzanine gallery by lift or stairs.','Next, Doltone House at Jones Bay Wharf.'],
   handover: ['This is Doltone House, Jones Bay Wharf, Pyrmont.','Stevie was a senior event manager at Doltone House.','This building is marked for its phase.','Thank you for touring Stevie\u2019s event locations.'],
 };
 export const managerTalk = (id) => (MANAGER_TALK[id] || []).slice();
@@ -498,7 +498,10 @@ export const MANAGER_TOUR = {
     { title: 'Elite Events screen', client: [-10.2, -5.4], line: 'Look at the Elite Events U18s screen in the sandstone hall, under the white trusses and chandeliers.' },
     { title: 'Soft-drink bar', client: [10.4, -5.4], line: 'This is the long bar. For U18s events it runs as a soft-drink and water station.' },
     { title: 'Courtyard stage', client: [-0.8, 5.6], line: 'And the courtyard: stage and DJ, dance floor, umbrella tables and string lights inside the picket fence.' }],
-  quote: [{ title: 'Le Montage plot', client: [0, 2], line: 'Le Montage is marked here. Its building comes in its phase.' }],
+  quote: [
+    { title: 'Stage & dance floor', client: [1.1, 2.4], line: 'Look at the stage and dance floor, under the crystal chandeliers. The MC and DJ run the night from here.' },
+    { title: 'Banquet & bar', client: [4.2, -1.4], line: 'These are the set banquet tables, black cloths and centrepieces, with the bar along the side wall.' },
+    { title: 'Lift & mezzanine', client: [13.6, -7.6], line: 'Here is the lift. Ride it, or take the west stairs, to the mezzanine gallery over the ballroom.' }],
   handover: [{ title: 'Doltone plot', client: [0, 2], line: 'Doltone House is marked here. Its building comes in its phase.' }],
 };
 export const managerTour = (id) => (MANAGER_TOUR[id] || []).map((s) => ({ ...s, client: s.client.slice() }));

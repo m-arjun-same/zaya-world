@@ -4,8 +4,8 @@
    shelves, mosaic-base column, cactus niche, DJ/event end. Central aisle x -1..2.6 kept clear
    door -> dining -> bar -> DJ for the manager tour. Day: daylight through glass; night: warm. */
 import * as THREE from 'three';
-import { kit, materials, screen, plaque, V, rnd } from '../kit.js?v=15';
-import { roomMats, furniture, fittings, settle, room, cloth, floorPlant } from '../inkit.js?v=15';
+import { kit, materials, screen, plaque, V, rnd } from '../kit.js?v=16';
+import { roomMats, furniture, fittings, settle, room, cloth, floorPlant } from '../inkit.js?v=16';
 
 export default async function ({ env, M: M0 }, host) {
   const G = new THREE.Group();
