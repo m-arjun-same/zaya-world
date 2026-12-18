@@ -1,8 +1,8 @@
 /* ZAYA World — everything on the page side: the blueprint loader, the start screen, the HUD,
    the panel that opens from a building, the plan (map) and the plain page. It never touches three.js. */
-import { SITE } from './city.js?v=7';
-import { labelVisible } from './shell-logic.js?v=7';
-import { steerFromDrag, mergeDriveInput, PEDAL_LABELS, joystickVector } from './touch-logic.js?v=7';
+import { SITE } from './city.js?v=8';
+import { labelVisible } from './shell-logic.js?v=8';
+import { steerFromDrag, mergeDriveInput, PEDAL_LABELS, joystickVector } from './touch-logic.js?v=8';
 
 const $ = (id) => document.getElementById(id), S = SITE;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -243,22 +243,20 @@ export function createUI() {
     wait();
   });
 
-  /* ---------- start: hold to start ---------- */
-  api.start = (onGo, onPage) => {
+  /* ---------- start: one tap enters the world ---------- */
+  api.start = (onGo) => {
     const el = $('start'), ig = $('ignite'), bar = $('ignbar'); el.hidden = false; requestAnimationFrame(() => el.classList.add('on'));
-    let hold = 0, down = false, done = false, last = performance.now(), gateT = 0, armed = false;
-    const tick = (now) => { if (done) return; const dt = (now - last) / 1000; last = now; hold = Math.max(0, Math.min(1, hold + (down ? dt / 0.9 : -dt / 0.35))); bar.style.transform = 'scaleX(' + hold + ')'; ig.classList.toggle('held', down);
-      /* (held through once, it is enough: "One moment" then waits by itself and starts when the world is ready, or after 20 s. Before v170 the
-         finger had to stay down the whole of the wait, or the bar ran back and the 20 s were never reached) */
-      if ((hold >= 1 || armed) && api.gate && !api.gate() && (gateT = gateT || now) && now - gateT < 20000) { armed = true; hold = 1; ig.classList.add('wait'); const sp = ig.querySelector('span'); if (sp && sp.textContent !== 'One moment\u2026') { sp.dataset.was = sp.textContent; sp.textContent = 'One moment\u2026'; } requestAnimationFrame(tick); return; }
-      if (hold >= 1 || armed) { done = true; el.classList.remove('on'); el.classList.add('gone'); setTimeout(() => { el.hidden = true; }, 900); onGo(); return; } requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-    const press = (e) => { down = true; if (e && e.cancelable) e.preventDefault(); }, lift = () => { down = false; };
-    ig.addEventListener('pointerdown', press); addEventListener('pointerup', lift); addEventListener('pointercancel', lift); ig.addEventListener('contextmenu', (e) => e.preventDefault());
-    const kd = (e) => { if (done || !$('page').hidden) return; if (e.code === 'Space' || e.code === 'Enter') { down = true; e.preventDefault(); } }, ku = (e) => { if (e.code === 'Space' || e.code === 'Enter') down = false; };
-    addEventListener('keydown', kd); addEventListener('keyup', ku);
-    $('aspage').addEventListener('click', onPage);
-    api.skipStart = () => { hold = 1; down = true; };
+    if (bar) bar.style.transform = 'scaleX(1)';
+    let done = false, waiting = false;
+    const finish = () => { if (done) return; done = true; el.classList.remove('on'); el.classList.add('gone'); setTimeout(() => { el.hidden = true; }, 900); onGo(); };
+    const enter = () => { if (done || waiting) return;
+      /* if the world is still warming up, say so and enter by itself when ready (20 s at most, never a hang) */
+      if (api.gate && !api.gate()) { waiting = true; ig.classList.add('wait'); const sp = ig.querySelector('span'); if (sp) sp.textContent = 'One moment\u2026';
+        const t0 = performance.now(); const poll = () => { if (done) return; if (api.gate() || performance.now() - t0 > 20000) { waiting = false; finish(); } else setTimeout(poll, 200); }; poll(); return; }
+      finish(); };
+    ig.addEventListener('click', enter);
+    addEventListener('keydown', (e) => { if (!done && !el.hidden && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); enter(); } });
+    api.skipStart = finish;
   };
 
   /* ---------- HUD ---------- */
@@ -341,20 +339,12 @@ export function createUI() {
   api.foot = (on, hint) => { body.classList.toggle('onfoot', on); if (keysEl && on !== keysOn) { keysOn = on; keysEl.innerHTML = on ? 'W A S D to walk<span> \u00b7 shift to run \u00b7 F at the car to get in \u00b7 M for the plan</span>' : keysCar; } const k = hint || ''; if (k === lastF) return; lastF = k; const b = $('fact'); b.hidden = !k; if (k) $('factt').textContent = { out: 'Step out', in: 'Get in', sit: 'Sit', stand: 'Stand up', lift: 'Call lift' }[k] || k; };
   api.mapOpen = () => mapOn;
 
-  /* ---------- the plain page ---------- */
-  function pageHTML() {
-    const pk = MC.PACKAGES.map(p => '<li><h4>' + esc(p.name) + '</h4>' + (C.SHOW_PRICES && p.inr ? '<p class="price">' + esc(p.inr) + ' <span>' + esc(p.usd) + '</span></p>' : p.quote ? '<p class="price">' + esc(p.quote) + '</p>' : '') + '<p>' + esc(p.sub) + '</p><p>' + esc(p.l) + ' \u00b7 ' + esc(p.r) + '</p></li>').join('');
-    return '<div class="pg"><button class="lnk" id="pgback" type="button">\u2190 Back to the drive</button>' +
-      '<p class="kick">ZAYA Sydney \u00b7 Sydney</p><h1>Sydney\u2019s No.1 Saturday.</h1><p class="lead">' + MC.FACTS.map(esc).join(' ') + '</p>' +
-      '<h2>The seven places</h2>' + MC.STEPS.map((s, i) => '<section><p class="kick">' + String(i + 1).padStart(2, '0') + ' \u00b7 ' + esc(s.nick) + '</p><h3>' + esc(s.full) + '</h3>' + s.about.map(a => '<p>' + esc(a) + '</p>').join('') + '</section>').join('') +
-      '<h2>Tables & birthdays</h2><ul class="pk">' + pk + '</ul><p>' + esc(MC.CARE) + '</p>' +
-      '<h2>Visit</h2><ol class="docs">' + MC.DOCS.map((d, i) => '<li><b>' + esc(d.name) + '</b> ' + esc(MC.DOCTEXT[i]) + '</li>').join('') + '</ol>' +
-      '<h2>ZAYA Sydney</h2><div class="work wide">' + (MC.WORK || []).map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(x.img) + V + '" alt="Screenshot of ' + esc(x.title) + '" width="960" height="600"><span>' + esc(x.title) + '</span></a>').join('') + '</div>' +
-      '<h2>Contact</h2><div class="cta"><a class="btn" href="' + WA + '" target="_blank" rel="noopener">WhatsApp ' + esc(C.PHONE_LABEL) + '</a><a class="btn ghost" href="' + MAIL + '">' + esc(C.EMAIL) + '</a><a class="btn ghost" href="' + IG + '" target="_blank" rel="noopener">@' + esc(C.INSTAGRAM) + '</a></div></div>';
-  }
-  api.page = (on, canReturn) => { const el = $('page'); if (on) { el.innerHTML = pageHTML(); el.hidden = false; el.scrollTop = 0; const b = $('pgback'); if (canReturn === false) b.hidden = true; else b.onclick = () => api.page(false); el.focus(); } else el.hidden = true; body.classList.toggle('paged', on); };
-  api.pageOpen = () => !$('page').hidden;
-  api.fail = (msg) => { body.classList.remove('is-loading'); bpOn = false; $('loader').hidden = true; api.page(true, false); };
+  /* no page mode: the world is the only way in; a WebGL failure shows a clear error and retry */
+  api.page = () => {};
+  api.pageOpen = () => false;
+  api.fail = (msg) => { body.classList.remove('is-loading'); bpOn = false; $('loader').hidden = true; const st = $('start'); if (st) st.hidden = true;
+    const f = $('fail'); if (msg) $('failmsg').textContent = msg; f.hidden = false; f.style.display = 'flex';
+    $('failretry').onclick = () => location.reload(); };
 
   /* ---------- input: keys, and three slim touch controls ---------- */
   api.bindInput = (input, h) => {
@@ -422,7 +412,7 @@ export function createUI() {
           $('tbrake').querySelector('span').textContent = PEDAL_LABELS[kind][1]; }
         if (!kind) { touch.steer = touch.gas = touch.brake = touch.up = touch.down = 0; apply(); } };
     }
-    $('hmap').onclick = h.map; $('hpage').onclick = h.page; $('map').onclick = h.mapTap; $('nx').onclick = h.open; $('minib').onclick = h.map;
+    $('hmap').onclick = h.map; $('map').onclick = h.mapTap; $('nx').onclick = h.open; $('minib').onclick = h.map;
   };
   return api;
 }
