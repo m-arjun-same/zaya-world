@@ -1,35 +1,35 @@
 /* Mind Curator World — entry point. Loads, builds the world in steps so the blueprint keeps drawing, then runs the one frame loop. */
 import * as THREE from 'three';
-import { lifts } from './lift.js?v=8';
-import { leds } from './led.js?v=8';
-import { pickQuality, createEnv } from './env.js?v=8';
-import { buildCity, SITE, roadSD } from './city.js?v=8';
-import { buildStudio } from './studio.js?v=8';
-import { createVehicles } from './vehicles.js?v=8';
-import { buildLandmarks } from './landmarks.js?v=8';
-import { buildStreet } from './street.js?v=8';
-import { createDrive } from './drive.js?v=8';
-import { createUI } from './ui.js?v=8';
-import { createFoot } from './foot.js?v=8';
-import { who as WHO } from './who.js?v=8';
-import { places } from './places.js?v=8';
-import { solids } from './solids.js?v=8';
-import { createLife } from './npc/life.js?v=8';
-import { tags } from './npc/tags.js?v=8';
-import { mic } from './npc/mic.js?v=8';
-import { chat } from './npc/chat.js?v=8';
-import { brain, mountBrains } from './npc/brain.js?v=8';
-import { team } from './team.js?v=8';
-import { createResume } from './resume.js?v=8';
-import { createDay } from './daynight.js?v=8';
-import { createTraffic } from './traffic.js?v=8';
-import { createRides } from './rides.js?v=8';
-import { rideInput } from './rides-logic.js?v=8';
-import { lod } from './lod.js?v=8';
-import { createShell } from './shell.js?v=8';
-import { createTour } from './tour.js?v=8';
-import { createSound } from './sound.js?v=8';
-import { createWeather } from './weather.js?v=8';
+import { lifts } from './lift.js?v=9';
+import { leds } from './led.js?v=9';
+import { pickQuality, createEnv } from './env.js?v=9';
+import { buildCity, SITE, roadSD } from './city.js?v=9';
+import { buildStudio } from './studio.js?v=9';
+import { createVehicles } from './vehicles.js?v=9';
+import { buildLandmarks } from './landmarks.js?v=9';
+import { buildStreet } from './street.js?v=9';
+import { createDrive } from './drive.js?v=9';
+import { createUI } from './ui.js?v=9';
+import { createFoot } from './foot.js?v=9';
+import { who as WHO } from './who.js?v=9';
+import { places } from './places.js?v=9';
+import { solids } from './solids.js?v=9';
+import { createLife } from './npc/life.js?v=9';
+import { tags } from './npc/tags.js?v=9';
+import { mic } from './npc/mic.js?v=9';
+import { chat } from './npc/chat.js?v=9';
+import { brain, mountBrains } from './npc/brain.js?v=9';
+import { team } from './team.js?v=9';
+import { createResume } from './resume.js?v=9';
+import { createDay } from './daynight.js?v=9';
+import { createTraffic } from './traffic.js?v=9';
+import { createRides } from './rides.js?v=9';
+import { rideInput } from './rides-logic.js?v=9';
+import { lod } from './lod.js?v=9';
+import { createShell } from './shell.js?v=9';
+import { createTour } from './tour.js?v=9';
+import { createSound } from './sound.js?v=9';
+import { createWeather } from './weather.js?v=9';
 
 const ui = createUI(), qs = new URLSearchParams(location.search), sound = createSound();
 const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
@@ -237,12 +237,12 @@ async function boot() {
   /* ZAYA: one visitor character, no CEO/Client chooser */
 
   /* hooks for checking the build in a headless browser */
-  Object.assign(W, { shell, resume, brain, team, home, life, lifts, leds, q, drive, car, env, foot, studio, places, traffic, vehicles, rides, walk: (sec, inp) => { Object.assign(foot.input, inp || {}); foot.update(1 / 60); places.finish(); for (let i = 0; i < sec * 60; i++) { foot.update(1 / 60); life.update(1 / 60); day.update(1 / 60); drive.update(1 / 60, driving); } return { x: +foot.st.x.toFixed(2), y: +foot.st.y.toFixed(2), z: +foot.st.z.toFixed(2), inside: foot.inside, mode: foot.mode, hint: foot.hint, where: foot.where }; }, go: () => ui.skipStart(), cam: (a) => { drive.cam.free = a; }, sim: (sec, inp) => { Object.assign(drive.input, inp || {}); for (let i = 0; i < sec * 60; i++) drive.update(1 / 60, driving); return { state: W.state, x: drive.st.x, z: drive.st.z, v: drive.st.v, th: drive.st.th, left: drive.remaining }; }, info: () => ({ calls: env.renderer.info.render.calls, tris: env.renderer.info.render.triangles, tex: env.renderer.info.memory.textures, geo: env.renderer.info.memory.geometries }) });
+  Object.assign(W, { shell, resume, brain, team, life, lifts, leds, q, drive, car, env, foot, studio, places, traffic, vehicles, rides, walk: (sec, inp) => { Object.assign(foot.input, inp || {}); foot.update(1 / 60); places.finish(); for (let i = 0; i < sec * 60; i++) { foot.update(1 / 60); life.update(1 / 60); day.update(1 / 60); drive.update(1 / 60, driving); } return { x: +foot.st.x.toFixed(2), y: +foot.st.y.toFixed(2), z: +foot.st.z.toFixed(2), inside: foot.inside, mode: foot.mode, hint: foot.hint, where: foot.where }; }, go: () => ui.skipStart(), cam: (a) => { drive.cam.free = a; }, sim: (sec, inp) => { Object.assign(drive.input, inp || {}); for (let i = 0; i < sec * 60; i++) drive.update(1 / 60, driving); return { state: W.state, x: drive.st.x, z: drive.st.z, v: drive.st.v, th: drive.st.th, left: drive.remaining }; }, info: () => ({ calls: env.renderer.info.render.calls, tris: env.renderer.info.render.triangles, tex: env.renderer.info.memory.textures, geo: env.renderer.info.memory.geometries }) });
   if (qs.get('autostart')) ui.skipStart();
 }
 /* ?solo=<id>: one landmark alone on a stretch of pavement beside a road, for building and checking it against its concept */
 async function solo(env, manager, id, ready) {
-  const { materials, boxM } = await import('./kit.js?v=8'), M = materials(env), mod = await import('./lm/' + id + '.js?v=8'), pl = mod.plot || { w: 40, d: 30 };
+  const { materials, boxM } = await import('./kit.js?v=9'), M = materials(env), mod = await import('./lm/' + id + '.js?v=9'), pl = mod.plot || { w: 40, d: 30 };
   const add = (g, m) => { const x = new THREE.Mesh(g, m); x.receiveShadow = true; env.scene.add(x); return x; };
   const road = boxM(900, 0.02, 900); road.translate(0, -0.01, 0); add(road, M.soil);
   if (mod.overRoad) { for (const s of [-1, 1]) { const p = boxM(300, 0.15, 900); p.translate(s * (150 + 6.5), 0.075, 0); add(p, [M.pavers, M.pavers]); } }
@@ -250,7 +250,7 @@ async function solo(env, manager, id, ready) {
   const G = new THREE.Group(); G.position.y = 0.15; env.scene.add(G);
   const L = await mod.default({ env, manager, M }, G);
   /* &in=1: with its inside, doors standing open */
-  if (new URLSearchParams(location.search).get('in') && mod.inside) { const it = await (await import('./in/' + id + '.js?v=8')).default({ env, manager, M }, G); G.add(it.group); W.seats = it.seats; if (mod.inside.tick) { G.updateWorldMatrix(true, true); for (let i = 0; i < 40; i++) mod.inside.tick(0.1, { x: 0, y: 0, z: 0, far: 1 }, false, G); W.doors = (who) => { for (let i = 0; i < 40; i++) mod.inside.tick(0.1, who, true, G); }; } }
+  if (new URLSearchParams(location.search).get('in') && mod.inside) { const it = await (await import('./in/' + id + '.js?v=9')).default({ env, manager, M }, G); G.add(it.group); W.seats = it.seats; if (mod.inside.tick) { G.updateWorldMatrix(true, true); for (let i = 0; i < 40; i++) mod.inside.tick(0.1, { x: 0, y: 0, z: 0, far: 1 }, false, G); W.doors = (who) => { for (let i = 0; i < 40; i++) mod.inside.tick(0.1, who, true, G); }; } }
   await new Promise((res) => { const chk = () => (ready() ? res() : setTimeout(chk, 80)); chk(); });
   let free = [pl.w * 0.25, 1.7, pl.d / 2 + 24, L.x, L.y * 0.7, L.z, 55];
   const c = env.camera; env.aimSun(0, 0);
@@ -259,4 +259,4 @@ async function solo(env, manager, id, ready) {
   Object.assign(W, { state: 'solo', env, look: L, plot: pl, cam: (a) => { free = a; }, info: () => ({ calls: env.renderer.info.render.calls, tris: env.renderer.info.render.triangles }) });
 }
 addEventListener('error', (e) => W.errors.push(String(e.message)));
-boot().catch((e) => { console.error(e); W.errors.push(String(e && e.stack || e)); ui.fail('The world hit an error while loading. Tap Retry to load it again.'); });
+boot().catch((e) => { console.error(e); W.errors.push(String(e && e.stack || e)); ui.fail('The world hit an error while loading: ' + (e && e.message || e) + '. Tap Retry to load it again.'); });

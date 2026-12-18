@@ -3,10 +3,10 @@
    awning, giant marble ZAYA sign, arched green canopy entrance, planters, queue. Interior in
    interior-studio.js (palm ceiling, DJ, long bar, exactly 14 booths). Internal id stays 'studio'. */
 import * as THREE from 'three';
-import { SITE } from './city.js?v=8';
-import { places } from './places.js?v=8';
-import { kit, materials, plaque, letters, screen, tree, planter, bench, bollard, V } from './kit.js?v=8';
-import { swingDoors } from './inkit.js?v=8';
+import { SITE } from './city.js?v=9';
+import { places } from './places.js?v=9';
+import { kit, materials, plaque, letters, screen, tree, planter, bench, bollard, V } from './kit.js?v=9';
+import { swingDoors } from './inkit.js?v=9';
 
 export const ROOM = { x0: -14, x1: 14, z0: -11, z1: 11, h: 5.2 };
 const doors = [];
