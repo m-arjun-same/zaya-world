@@ -3,10 +3,10 @@
    awning, giant marble ZAYA sign, arched green canopy entrance, planters, queue. Interior in
    interior-studio.js (palm ceiling, DJ, long bar, exactly 14 booths). Internal id stays 'studio'. */
 import * as THREE from 'three';
-import { SITE } from './city.js?v=9';
-import { places } from './places.js?v=9';
-import { kit, materials, plaque, letters, screen, tree, planter, bench, bollard, V } from './kit.js?v=9';
-import { swingDoors } from './inkit.js?v=9';
+import { SITE } from './city.js?v=10';
+import { places } from './places.js?v=10';
+import { kit, materials, plaque, letters, screen, tree, planter, bench, bollard, V } from './kit.js?v=10';
+import { swingDoors } from './inkit.js?v=10';
 
 export const ROOM = { x0: -14, x1: 14, z0: -11, z1: 11, h: 5.2 };
 const doors = [];
@@ -101,7 +101,7 @@ export async function buildStudio(env, manager, mats) {
   const arch = new THREE.Mesh(archGeo, new THREE.MeshStandardMaterial({ color: 0x0d3b26, roughness: 0.55, metalness: 0.25, emissive: 0x0a5c34, emissiveIntensity: 0.25 }));
   arch.position.set(8, 0.15, 12.0); arch.castShadow = true; B.add(arch);
   K.box('warm', 3.4, 0.1, 2.2, 8, 4.35, 13.1);
-  const door = swingDoors(B, { x: 8, y: 0.15, z: 12.0, w: 3.2, h: 3.4, ry: 0, frame: M.dark, glass: M.glassClear, pull: true });
+  const door = swingDoors(B, { x: 8, y: 0.15, z: 12.0, w: 3.2, h: 3.4, ry: 0, frame: M.dark, glass: M.glassClear, pull: M.brass });
   doors.push(door);
   const welcome = plaque(env, 'WELCOME TO ZAYA', 3.4, 0.6, { bg: '#0a0a0a', fg: '#ffb45e', glow: 0.9, weight: 600 });
   welcome.position.set(8, 4.85, 14.5); welcome.userData.ghost = true; B.add(welcome);

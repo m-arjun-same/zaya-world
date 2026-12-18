@@ -4,7 +4,7 @@
    Sizes follow the person: seat tops 0.44-0.47 m above the floor, risers no more than 0.18 m, treads no less than 0.28 m. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { metreUV, V, screen, roundSeg, calm, toneFor } from './kit.js?v=9';
+import { metreUV, V, screen, roundSeg, calm, toneFor } from './kit.js?v=10';
 
 export const FONT = (w, px) => w + ' ' + px + 'px "Helvetica Neue", Helvetica, Arial, sans-serif';
 
@@ -90,7 +90,7 @@ export function swingDoors(G, o) {
   for (const s of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(s * lw, 0, 0); root.add(piv);
     const fr = []; const b = (w, h, d, x, y) => { const g = metreUV(new THREE.BoxGeometry(w, h, d)); g.translate(x, y, 0); fr.push(g); };
     b(0.07, o.h, 0.05, -s * 0.035, o.h / 2); b(0.07, o.h, 0.05, -s * (lw - 0.035), o.h / 2); b(lw, 0.08, 0.05, -s * lw / 2, o.h - 0.04); b(lw, 0.16, 0.05, -s * lw / 2, 0.08);
-    const samePull = !o.pull || o.pull === o.frame; if (samePull) { const g = metreUV(new THREE.BoxGeometry(0.025, 0.5, 0.06)); g.translate(-s * (lw - 0.1), 1.05, 0.05); fr.push(g); }   /* the pull is of the frame's metal: drawn with it */
+    const samePull = !o.pull || o.pull === o.frame || !o.pull.isMaterial;   /* pull is a material, never a flag: a boolean here became a mesh material and crashed the renderer (WeakMap key) */ if (samePull) { const g = metreUV(new THREE.BoxGeometry(0.025, 0.5, 0.06)); g.translate(-s * (lw - 0.1), 1.05, 0.05); fr.push(g); }   /* the pull is of the frame's metal: drawn with it */
     const pos = []; for (const g of fr) pos.push(...(g.index ? g.toNonIndexed() : g).attributes.position.array); const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fg.computeVertexNormals(); metreUV(fg);
     const fm = new THREE.Mesh(fg, o.frame); fm.castShadow = true; piv.add(fm);
     const gl = new THREE.Mesh(new THREE.PlaneGeometry(lw - 0.12, o.h - 0.26), o.glass); gl.position.set(-s * lw / 2, o.h / 2 + 0.04, 0); gl.renderOrder = 3; piv.add(gl);

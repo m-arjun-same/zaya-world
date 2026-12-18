@@ -2,8 +2,8 @@
    neon ZAYA, long backlit marble bar (west), exactly 14 numbered VIP booths, lounge, green beams.
    New Potts Point interior is not public before 19 Dec: floor plan + old ZAYA look, not claimed exact. */
 import * as THREE from 'three';
-import { kit, materials, screen, plaque, V, rnd } from './kit.js?v=9';
-import { roomMats, furniture, fittings, settle, room, cloth } from './inkit.js?v=9';
+import { kit, materials, screen, plaque, V, rnd } from './kit.js?v=10';
+import { roomMats, furniture, fittings, settle, room, cloth } from './inkit.js?v=10';
 
 export async function buildInterior(env, manager, o) {
   const R = o.ROOM, G = new THREE.Group(), M0 = materials(env);
