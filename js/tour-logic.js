@@ -179,7 +179,7 @@ export const AUTO_PATHS={
   'understand':[[0,15],[0,11.5],[0,9],[1.4,8.5]],
   'build':[[0,15],[0,11.5],[0,9.5],[1.4,8.8]],
   'go-live':[[0,16],[0,11.5],[0,9.5],[1.4,8.8]],
-  'free-sample':[[0,11],[0,7],[0,3],[0,0]],
+  'free-sample':[[0,15],[0,11.5],[0,6],[0,0.5],[0,-1.2],[1.3,-3.2]],
   'quote':[[0,11],[0,7],[0,3],[0,0]],
   'handover':[[0,13],[0,8],[0,4],[0,0]],
 };
@@ -464,7 +464,7 @@ export const MANAGER_TALK = {
   understand: ['Welcome to ANA, 53 Cross St, Double Bay. This was ZAYA\u2019s home.','Sixteen months of sold-out Saturdays ran in this room, dining by day, dancing by night.','The last dance here was 3 October 2026, before the move to Potts Point.','Next, we visit Arcade Bar in the city.'],
   build: ['Welcome to Arcade Bar and Club, 16 O\u2019Connell St, in the city.','Stevie\u2019s Club Santanna European club night runs in this heritage hall.','Three levels: dance floor and island bar, mezzanine, and the upper club, by lift or stairs.','Next, we visit the New Brighton Hotel in Manly.'],
   'go-live': ['Welcome to the New Brighton Hotel, 71 The Corso, Manly, built in 1926.','Soho Manly, Manly\u2019s premium dance event, runs on Level 3, the old Shark Bar.','Take the lift or the stairs: Balcony Bar, Function Level, then Shark Bar at the top.','Next, Greenwood Hotel in North Sydney.'],
-  'free-sample': ['This is Greenwood Hotel, 36 Blue St, North Sydney.','Elite Events U18s has held events here.','This building is marked for its phase.','Next, Le Montage in Lilyfield.'],
+  'free-sample': ['Welcome to Greenwood Hotel, 36 Blue St, North Sydney.','Elite Events U18s, Sydney\u2019s biggest U18s dance event, has held events here.','Sandstone hall, picket-fence courtyard, stage and dance floor under the string lights.','Next, Le Montage in Lilyfield.'],
   quote: ['This is Le Montage, 38 Frazer St, Lilyfield.','Stevie led the events team here with Navarra Group.','This building is marked for its phase.','Next, Doltone House at Jones Bay Wharf.'],
   handover: ['This is Doltone House, Jones Bay Wharf, Pyrmont.','Stevie was a senior event manager at Doltone House.','This building is marked for its phase.','Thank you for touring Stevie\u2019s event locations.'],
 };
@@ -494,7 +494,10 @@ export const MANAGER_TOUR = {
     { title: 'Soho Manly screen', client: [-14.2, 3.8], line: 'Look at the Soho Manly screen. This white 1926 heritage hotel on the Corso is its home.' },
     { title: 'The ground bar', client: [15.7, 2.4], line: 'This is the ground bar and lobby, under the balcony level with its tables over the Corso.' },
     { title: 'Lift to Shark Bar', client: [16.8, -4.8], line: 'Here is the lift. Ride it, or take the stairs, to Level 3: the Shark Bar, with DJ, dance floor and long bar.' }],
-  'free-sample': [{ title: 'Greenwood plot', client: [0, 2], line: 'Greenwood Hotel is marked here. Its building comes in its phase.' }],
+  'free-sample': [
+    { title: 'Elite Events screen', client: [-10.2, -5.4], line: 'Look at the Elite Events U18s screen in the sandstone hall, under the white trusses and chandeliers.' },
+    { title: 'Soft-drink bar', client: [10.4, -5.4], line: 'This is the long bar. For U18s events it runs as a soft-drink and water station.' },
+    { title: 'Courtyard stage', client: [-0.8, 5.6], line: 'And the courtyard: stage and DJ, dance floor, umbrella tables and string lights inside the picket fence.' }],
   quote: [{ title: 'Le Montage plot', client: [0, 2], line: 'Le Montage is marked here. Its building comes in its phase.' }],
   handover: [{ title: 'Doltone plot', client: [0, 2], line: 'Doltone House is marked here. Its building comes in its phase.' }],
 };

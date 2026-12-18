@@ -2,7 +2,7 @@
    lobby host, bar staff (ground + Shark Bar), DJ + dancers on Level 3, booth
    guests on all levels, balcony guests (Ara models). Present day and night;
    lite posts drop on mobile. Manager tour aisle kept clear. */
-import { hostScene } from './_host.js?v=14';
+import { hostScene } from './_host.js?v=15';
 
 const GY = 0.14, Y1 = 3.74, Y2 = 7.34, Y3 = 10.94;
 const MODELS = ['street-woman-24', 'street-man-33', 'office-staff-woman-28', 'office-staff-man-30'];

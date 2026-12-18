@@ -6,9 +6,9 @@
    Working lift (js/lift.js) in its shaft back-right serving G/1/2/3 — Level 3
    is the old Shark Bar (Soho Manly). Interior in js/in/go-live.js. */
 import * as THREE from 'three';
-import { kit, plaque, letters, screen, planter, bench, bollard, V } from '../kit.js?v=14';
-import { swingDoors } from '../inkit.js?v=14';
-import { makeLift } from '../lift.js?v=14';
+import { kit, plaque, letters, screen, planter, bench, bollard, V } from '../kit.js?v=15';
+import { swingDoors } from '../inkit.js?v=15';
+import { makeLift } from '../lift.js?v=15';
 
 const doors = [];
 export const inside = { yMax: 17, tick(dt, who, onFoot) { for (const d of doors) d.tick(dt, who, onFoot); } };

@@ -5,8 +5,8 @@
    door -> dance floor -> island bar -> lift lobby kept clear. Day: daylight through the
    lattice glass; night: warm pendants + red club glow. */
 import * as THREE from 'three';
-import { kit, screen, plaque, V } from '../kit.js?v=14';
-import { roomMats, furniture, fittings, settle, room, cloth } from '../inkit.js?v=14';
+import { kit, screen, plaque, V } from '../kit.js?v=15';
+import { roomMats, furniture, fittings, settle, room, cloth } from '../inkit.js?v=15';
 
 const GY = 0.12, MY = 3.72, UY = 7.32;
 
