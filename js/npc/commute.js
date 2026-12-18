@@ -3,12 +3,12 @@
    road and in at the cafe door; the other way in the evening. Where they are on the way is read from the clock, so anyone
    met half way is half way. Far from him nobody is drawn: the clock alone moves them. No mind is asked anything. */
 import * as THREE from 'three';
-import { CANCEL } from './people.js?v=11';
-import { roadSD } from '../city.js?v=11';
-import { days, FLATS } from './days.js?v=11';
-import { FL, FLS, B } from '../flats.js?v=11';
-import { team } from '../team.js?v=11';
-import { tags } from './tags.js?v=11';
+import { CANCEL } from './people.js?v=12';
+import { roadSD } from '../city.js?v=12';
+import { days, FLATS } from './days.js?v=12';
+import { FL, FLS, B } from '../flats.js?v=12';
+import { team } from '../team.js?v=12';
+import { tags } from './tags.js?v=12';
 
 const V = THREE.Vector3, SEE = 95, GONE = 130;
 
@@ -38,7 +38,7 @@ export function createCommute(env, { people, player, places, solids, life }) {
     let L = 0; const cum = [0]; for (let i = 1; i < pts.length; i++) { L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]); cum.push(L); }
     return (fars[who.name] = { pts, cum, L }); }
   /* the last of the way to work: along the pavement in front of their building and in at its door (the doors as js/npc/at/<id>.js has them) */
-  const DOOR = { studio: [8, 0.15, 13], understand: [0, 0.15, 8], build: [0, 0.15, 8], 'go-live': [0, 0.15, 10], 'free-sample': [0, 0.15, 8], quote: [0, 0.15, 8], handover: [0, 0.15, 10] };
+  const DOOR = { studio: [8, 0.15, 13], understand: [0, 0.15, 11.5], build: [0, 0.15, 8], 'go-live': [0, 0.15, 10], 'free-sample': [0, 0.15, 8], quote: [0, 0.15, 8], handover: [0, 0.15, 10] };
   const HL = 55, AL = 30, works = {};
   function wayWork(who) { const id = who.out[0][2]; if (works[who.name] !== undefined) return works[who.name]; const D = DOOR[id], pl = places.list.find((q) => q.id === id), F = FLS[who.blk || 0]; if (!D || !F || !F.world) return (works[who.name] = null); if (!pl || !pl.inner || !pl.inner.host) return null;
     const h = pl.inner.host; h.updateWorldMatrix(true, false); const w = h.localToWorld(new V(D[0], 0, D[2])), home = F.world(0, 0, B.Z + 1.3); let best = null;

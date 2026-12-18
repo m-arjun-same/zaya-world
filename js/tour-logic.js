@@ -176,7 +176,7 @@ export const easeAngle=(cur,want,k,dt)=>cur+angDiff(want,cur)*(1-Math.exp(-k*dt)
    the deck stair. */
 export const AUTO_PATHS={
   'studio':[[8,26],[8,20],[8,15.5],[8,12.5],[6.5,10.5]],
-  'understand':[[0,11],[0,7],[0,3],[0,0]],
+  'understand':[[0,15],[0,11.5],[0,9],[1.4,8.5]],
   'build':[[0,11],[0,7],[0,3],[0,0]],
   'go-live':[[0,13],[0,8],[0,4],[0,0]],
   'free-sample':[[0,11],[0,7],[0,3],[0,0]],
@@ -461,7 +461,7 @@ export const AUTO_TALK_CAP = 95;   /* Auto manager tour: greet + 3 stops, timer-
    short sentences, one idea per subtitle. */
 export const MANAGER_TALK = {
   studio: ['Welcome to ZAYA Sydney, Sydney\u2019s No.1 Saturday destination.','We are at 36 Bayswater Rd, Potts Point, every Saturday 10 PM to 3 AM.','Afro House, House and Euro anthems, with 14 VIP booths and premium bottle service.','Next, we visit ANA in Double Bay, our old home.'],
-  understand: ['This is ANA, 53 Cross St, Double Bay.','ZAYA ran here for 16 months of sold-out Saturdays.','The last dance here was 3 October 2026.','Next, Arcade Bar in the city.'],
+  understand: ['Welcome to ANA, 53 Cross St, Double Bay. This was ZAYA\u2019s home.','Sixteen months of sold-out Saturdays ran in this room, dining by day, dancing by night.','The last dance here was 3 October 2026, before the move to Potts Point.','Next, we visit Arcade Bar in the city.'],
   build: ['This is Arcade Bar and Club, 16 O\u2019Connell St.','Stevie\u2019s Club Santanna European club night runs here.','This building is marked for its phase.','Next, New Brighton Hotel in Manly.'],
   'go-live': ['This is the New Brighton Hotel, 71 The Corso, Manly.','Soho Manly runs on Level 3, the old Shark Bar.','This building is marked for its phase.','Next, Greenwood Hotel in North Sydney.'],
   'free-sample': ['This is Greenwood Hotel, 36 Blue St, North Sydney.','Elite Events U18s has held events here.','This building is marked for its phase.','Next, Le Montage in Lilyfield.'],
@@ -482,7 +482,10 @@ export const MANAGER_TOUR = {
     { title: 'DJ stage', client: [0, -6], line: 'Look at the DJ stage. Orange neon ZAYA, green beams, Afro House and Euro anthems every Saturday.' },
     { title: 'Long bar', client: [-9, 0], line: 'This is our long backlit bar. Premium bottle service goes out to the booths all night.' },
     { title: 'VIP booths', client: [9, 2], line: 'Exactly 14 numbered VIP booths. Tables and birthdays are booked on WhatsApp, plus 61 470 528 741.' }],
-  understand: [{ title: 'ANA plot', client: [0, 2], line: 'ANA Double Bay is marked here. Its building comes in its phase.' }],
+  understand: [
+    { title: 'Dining room', client: [-1.3, 0.2], line: 'Look at the dining room. White sculpted arches, leather banquettes and rattan pendants, exactly as ANA was.' },
+    { title: 'The bar', client: [4.3, -5.4], line: 'This is the timber-slat bar, with arched backlit bottle shelves. Bottle service ran from here all night.' },
+    { title: 'DJ end', client: [-3.9, -4.6], line: 'And the DJ end. Sixteen months of sold-out Saturdays, ending with the last dance on 3 October 2026.' }],
   build: [{ title: 'Arcade plot', client: [0, 2], line: 'Arcade Bar is marked here. Its building comes in its phase.' }],
   'go-live': [{ title: 'New Brighton plot', client: [0, 2], line: 'New Brighton Hotel is marked here. Its building comes in its phase.' }],
   'free-sample': [{ title: 'Greenwood plot', client: [0, 2], line: 'Greenwood Hotel is marked here. Its building comes in its phase.' }],
