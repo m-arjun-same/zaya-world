@@ -4,9 +4,9 @@
    door host. The working lift (js/lift.js) stands in its shaft back-right, serving ground /
    mezzanine / upper club; interior in js/in/build.js. */
 import * as THREE from 'three';
-import { kit, plaque, letters, screen, tree, planter, bench, bollard, V } from '../kit.js?v=13';
-import { swingDoors } from '../inkit.js?v=13';
-import { makeLift } from '../lift.js?v=13';
+import { kit, plaque, letters, screen, tree, planter, bench, bollard, V } from '../kit.js?v=14';
+import { swingDoors } from '../inkit.js?v=14';
+import { makeLift } from '../lift.js?v=14';
 
 const doors = [];
 export const inside = { yMax: 13, tick(dt, who, onFoot) { for (const d of doors) d.tick(dt, who, onFoot); } };
