@@ -9,8 +9,8 @@
    stage deck with steps; no lift (single-storey hall + courtyard in refs).
    Interior in js/in/free-sample.js. */
 import * as THREE from 'three';
-import { kit, plaque, letters, screen, tree, planter, bench, bollard, V } from '../kit.js?v=16';
-import { swingDoors } from '../inkit.js?v=16';
+import { kit, plaque, letters, screen, tree, planter, bench, bollard, V } from '../kit.js?v=17';
+import { swingDoors } from '../inkit.js?v=17';
 
 const doors = [];
 export const inside = { yMax: 16, tick(dt, who, onFoot) { for (const d of doors) d.tick(dt, who, onFoot); } };

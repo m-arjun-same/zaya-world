@@ -7,8 +7,8 @@
    (js/lm/quote.js). Tour aisle door -> dance floor -> banquet/bar -> lift
    kept clear. Day: daylight through the water glass; night: warm gala. */
 import * as THREE from 'three';
-import { kit, screen, plaque, V } from '../kit.js?v=16';
-import { roomMats, furniture, fittings, settle, room, cloth } from '../inkit.js?v=16';
+import { kit, screen, plaque, V } from '../kit.js?v=17';
+import { roomMats, furniture, fittings, settle, room, cloth } from '../inkit.js?v=17';
 
 const GY = 0.12, MY = 3.72;
 

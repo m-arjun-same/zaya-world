@@ -1,7 +1,7 @@
 /* Arcade Bar & Club people: manager by the door, door host + red queue outside, island-bar
    staff, DJ, dancers on the dance floor, booth guests on all three levels (Ara models).
    Present day and night (always); lite posts drop on mobile. Tour aisle kept clear. */
-import { hostScene } from './_host.js?v=16';
+import { hostScene } from './_host.js?v=17';
 
 const GY = 0.14, MY = 3.74, UY = 7.34;
 const MODELS = ['street-woman-24', 'street-man-33', 'office-staff-woman-28', 'office-staff-man-30'];

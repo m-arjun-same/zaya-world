@@ -7,7 +7,7 @@
    and gate) is kept in this browser. Free roam, teleport and the mode bar
    keep working; they just do not advance the journey out of order. */
 import * as THREE from 'three';
-import { TOUR_STEPS, cleanState, currentStep, currentIndex, gate, isComplete, talkCap, startTalk, talkStatus, finishTalk, createAuto, autoEvent, autoResume, AUTO_TALK_CAP, autoPathWorld, walkStep, createDriver, easeAngle, clamp } from './tour-logic.js?v=16';
+import { TOUR_STEPS, cleanState, currentStep, currentIndex, gate, isComplete, talkCap, startTalk, talkStatus, finishTalk, createAuto, autoEvent, autoResume, AUTO_TALK_CAP, autoPathWorld, walkStep, createDriver, easeAngle, clamp } from './tour-logic.js?v=17';
 
 const KEY = 'zaya-tour-v1';
 export function createTour(env, stops, onAdvance, hooks) {
@@ -26,17 +26,17 @@ export function createTour(env, stops, onAdvance, hooks) {
     '<button class="tr-manual" type="button">Manual</button></div>' +
     '<div class="tr-bar"><i></i></div>';
   document.body.appendChild(card);
-  /* completion / proposal screen (13/13): reward moment + summary + restart */
+  /* completion screen (7/7): reward moment + summary + restart */
   const fin = document.createElement('section'); fin.id = 'tourfinish'; fin.hidden = true;
   fin.innerHTML = '<div class="tf-confetti" aria-hidden="true">' + '<i></i>'.repeat(36) + '</div>' +
     '<div class="tf-card" role="dialog" aria-label="Journey complete">' +
     '<p class="tf-k">ZAYA Sydney · Journey complete</p>' +
     '<h2>All 7 places.<br>One Sydney.</h2><div class="tf-rule"></div>' +
-    '<p class="tf-lead">You walked the whole studio — from first understanding to after-care. ' +
-    'Here is your proposal summary:</p>' +
+    '<p class="tf-lead">You visited all seven of Stevie\u2019s event locations, ' +
+    'from ZAYA in Potts Point to Doltone House at Jones Bay Wharf:</p>' +
     '<ol class="tf-steps">' + TOUR_STEPS.map((s) => '<li><b>' + s.name + '</b><span>' + s.task + '</span></li>').join('') + '</ol>' +
-    '<div class="tf-badge">★ Founding Client — full tour completed</div>' +
-    '<p class="tf-next">Next step: tell us about your project at <b>Contact</b>, and we build your free sample first.</p>' +
+    '<div class="tf-badge">★ All 7 places — full tour completed</div>' +
+    '<p class="tf-next">See you Saturday at <b>ZAYA</b>, 36 Bayswater Rd, Potts Point, 10 PM-3 AM. Tables and birthdays on WhatsApp <b>+61 470 528 741</b>.</p>' +
     '<div class="tf-btns"><button class="tf-free" type="button">Free roam</button>' +
     '<button class="tf-again" type="button">Restart tour</button></div></div>';
   document.body.appendChild(fin);
@@ -170,7 +170,7 @@ export function createTour(env, stops, onAdvance, hooks) {
       : talk ? (tourStopLabel || 'Manager explaining ' + talk.part + '/' + talk.parts)
       : 'Speak with the manager' + (mgrName ? ' · ' + mgrName : '');
     el('.tr-task').textContent = !cur
-      ? 'You have seen the whole road, Studio to Contact. Free roam, or restart the journey.'
+      ? 'You have seen all seven places, ZAYA to Doltone House. Free roam, or restart the journey.'
       : stage === 'go' ? cur.task
       : stage === 'enter' ? 'You are at ' + cur.name + '. Go in through the door and look around properly — the next step opens only after you have been inside and spoken with the manager.'
       : talk

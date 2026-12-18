@@ -1,6 +1,6 @@
 /* ZAYA people: manager in the lobby, DJ Stevie, bar/cloak/ticket/host staff, servers, booth guests,
    packed dance-floor crowd and mezzanine guests (Ara models). Present day and night (always). */
-import { hostScene } from './_host.js?v=16';
+import { hostScene } from './_host.js?v=17';
 
 const MODELS = ['street-woman-24', 'street-man-33', 'office-staff-woman-28', 'office-staff-man-30'];
 const crowd = [

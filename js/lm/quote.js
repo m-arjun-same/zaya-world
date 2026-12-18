@@ -6,9 +6,9 @@
    Working lift (js/lift.js) in its shaft back-right, ground / mezzanine;
    ballroom interior in js/in/quote.js. */
 import * as THREE from 'three';
-import { kit, plaque, letters, screen, tree, planter, bench, bollard, V } from '../kit.js?v=16';
-import { swingDoors } from '../inkit.js?v=16';
-import { makeLift } from '../lift.js?v=16';
+import { kit, plaque, letters, screen, tree, planter, bench, bollard, V } from '../kit.js?v=17';
+import { swingDoors } from '../inkit.js?v=17';
+import { makeLift } from '../lift.js?v=17';
 
 const doors = [];
 export const inside = { yMax: 11, tick(dt, who, onFoot) { for (const d of doors) d.tick(dt, who, onFoot); } };

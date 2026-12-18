@@ -6,8 +6,8 @@
    Manager tour aisle door -> lobby screen -> ground bar -> lift kept clear.
    Day: daylight through Corso windows; night: teal/warm club glow. */
 import * as THREE from 'three';
-import { kit, screen, plaque, V } from '../kit.js?v=16';
-import { roomMats, furniture, fittings, settle, room, cloth } from '../inkit.js?v=16';
+import { kit, screen, plaque, V } from '../kit.js?v=17';
+import { roomMats, furniture, fittings, settle, room, cloth } from '../inkit.js?v=17';
 
 const GY = 0.12, Y1 = 3.72, Y2 = 7.32, Y3 = 10.92;
 

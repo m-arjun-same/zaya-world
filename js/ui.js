@@ -1,8 +1,8 @@
 /* ZAYA World — everything on the page side: the blueprint loader, the start screen, the HUD,
    the panel that opens from a building, the plan (map) and the plain page. It never touches three.js. */
-import { SITE } from './city.js?v=16';
-import { labelVisible } from './shell-logic.js?v=16';
-import { steerFromDrag, mergeDriveInput, PEDAL_LABELS, joystickVector } from './touch-logic.js?v=16';
+import { SITE } from './city.js?v=17';
+import { labelVisible } from './shell-logic.js?v=17';
+import { steerFromDrag, mergeDriveInput, PEDAL_LABELS, joystickVector } from './touch-logic.js?v=17';
 
 const $ = (id) => document.getElementById(id), S = SITE;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,9 +49,9 @@ function drawPlan(g, w, h, t, o) {
     g.globalAlpha = note; g.fillStyle = 'rgba(20,22,26,0.72)'; g.strokeStyle = 'rgba(242,106,27,0.65)'; g.lineWidth = dpr; g.font = (10.5 * dpr) + 'px ui-monospace, "SF Mono", Menlo, Consolas, monospace'; g.textBaseline = 'middle';
     const dim = (x1, z1, x2, z2, label, off) => { g.beginPath(); g.moveTo(X(x1), Y(z1)); g.lineTo(X(x2), Y(z2)); const tx = 4 * dpr; g.moveTo(X(x1) - tx, Y(z1) + tx); g.lineTo(X(x1) + tx, Y(z1) - tx); g.moveTo(X(x2) - tx, Y(z2) + tx); g.lineTo(X(x2) + tx, Y(z2) - tx); g.stroke(); g.fillText(label, (X(x1) + X(x2)) / 2 + (off ? off[0] : 6) * dpr, (Y(z1) + Y(z2)) / 2 + (off ? off[1] : -9) * dpr); };
     if (fine) { dim(-S.R_OUT, 34, S.R_OUT, 34, '\u00d8 46.0', [-18, 11]); dim(48, -81, 48, -115, '34.0', [8, 0]); dim(-23, -148, 23, -148, '46.0', [-12, 11]);
-    g.fillText('MIND CURATOR STUDIO', X(-23), Y(-166)); g.fillText('H 74.6', X(-23), Y(-166) + 14 * dpr);
-    g.fillText('TURNTABLE BAY', X(8), Y(S.BAY.z)); g.fillText('STILL POOL', X(-11), Y(0)); }
-    else g.fillText('STUDIO', X(-23), Y(-158));
+    g.fillText('ZAYA SYDNEY', X(-23), Y(-166));
+    g.fillText('ZAYA BAY', X(8), Y(S.BAY.z)); }
+    else g.fillText('ZAYA', X(-23), Y(-158));
     /* north point */
     const nx = X(port ? 250 : 300), ny = Y(port ? -120 : -110); g.beginPath(); g.moveTo(nx, ny + 14 * dpr); g.lineTo(nx, ny - 14 * dpr); g.lineTo(nx - 4 * dpr, ny - 6 * dpr); g.stroke(); g.fillText('N', nx - 3.5 * dpr, ny - 24 * dpr);
     g.globalAlpha = 1;
@@ -123,13 +123,12 @@ function radarLayer() {
     else { g.beginPath(); g.moveTo(-23, a.z + 18); g.lineTo(23, a.z + 18); g.lineTo(34, a.z + 2);
       g.lineTo(26, a.z - 16); g.lineTo(-25, a.z - 17); g.lineTo(-33, a.z + 6); g.closePath(); g.fill(); g.stroke(); }
   });
-  g.beginPath(); g.rect(-58 - 9, -21.5 - 7, 18, 14); g.fill(); g.stroke();          /* Home */
   g.fillStyle = '#ffffff'; g.beginPath(); g.arc(30, -40.5, 7, 0, 7); g.fill();
   g.strokeStyle = '#f26a1b'; g.lineWidth = 0.6; g.beginPath(); g.arc(30, -40.5, 6.4, 0, 7); g.stroke();
   mapLayer = c; return c;
 }
-const ROAD_LABELS = [[128, -9.5, 'SHOWROOM STREET'], [-128, -9.5, "MAKER'S ROW"], [10.5, 158, 'LAUNCH ROAD'],
-  [8.5, -38, 'STUDIO AVENUE'], [14.5, 14.5, 'RING ROAD']];
+const ROAD_LABELS = [[128, -9.5, 'EAST ROAD'], [-128, -9.5, 'WEST ROAD'], [10.5, 158, 'SOUTH ROAD'],
+  [8.5, -38, 'ZAYA AVENUE'], [14.5, 14.5, 'RING ROAD']];
 function radarLabels(g, X, Y, span, target, dpr, full) {
   const drawn = [];
   const put = (text, x, y, strong) => {
@@ -144,7 +143,7 @@ function radarLabels(g, X, Y, span, target, dpr, full) {
   if (full || labelVisible(span, 'place')) S.STOPS.forEach((s, i) => {
     const a = anchor(s); put(s.name.toUpperCase(), X(a.x), Y(a.z), target === i);
   });
-  if (full || labelVisible(span, 'place')) { put('HOME', X(-58), Y(-21.5), false); put('HELIPAD', X(30), Y(-52), false); }
+  if (full || labelVisible(span, 'place')) { put('HELIPAD', X(30), Y(-52), false); }
 }
 function radarArrow(g, x, y, th, dpr) {
   g.save(); g.translate(x, y); g.rotate(-th + Math.PI);
@@ -278,14 +277,14 @@ export function createUI() {
     return '<p class="kick">Step 1 \u00b7 ZAYA</p><h2>ZAYA Sydney</h2>' +
       '<p class="lead">' + esc(MC.FACTS[0]) + ' ' + esc(MC.FACTS[1]) + '</p>' +
       '<ul class="facts">' + MC.FACTS.slice(2).map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
-      '<h3>The seven places</h3><ol class="steps">' + MC.STEPS.map((s, i) => '<li><b>' + String(i + 1).padStart(2, '0') + '</b><span>' + esc(s.full) + '<i>' + esc(s.nick) + '</i></span></li>').join('') + '</ol>' +
-      '<p class="note">' + (S.STOPS.length >= 13 ? 'Every step has its own landmark on these streets, with the showroom, the packages, the papers and the contact pavilion beside them.' : 'Open now: ' + S.STOPS.slice(1).map(q => q.name).join(', ') + '. The other places open as they are built.') + '</p>' +
+      '<h3>The seven places</h3><ol class="steps">' + MC.STEPS.map((s, i) => '<li><b>' + String(i + 2).padStart(2, '0') + '</b><span>' + esc(s.full) + '<i>' + esc(s.nick) + '</i></span></li>').join('') + '</ol>' +
+      '<p class="note">All seven places are built and open: ' + S.STOPS.map(q => q.name).join(', ') + '.</p>' +
       '<h3>ZAYA Sydney</h3><div class="work">' + w.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(x.img) + V + '" alt="Screenshot of ' + esc(x.title) + '" width="960" height="600"><span>' + esc(x.title) + '</span></a>').join('') + '</div>' +
       '<div class="cta"><a class="btn" href="' + WA + '" target="_blank" rel="noopener">WhatsApp ' + esc(C.PHONE_LABEL) + '</a><a class="btn ghost" href="' + MAIL + '">Email</a><a class="btn ghost" href="' + IG + '" target="_blank" rel="noopener">Instagram</a></div>';
   }
   function stepHTML(stop) {
     const s = MC.STEPS[stop.step], w = (MC.WORK || []).slice(stop.step * 3 % 30, stop.step * 3 % 30 + 4);
-    return '<p class="kick">Step ' + String(stop.step + 1).padStart(2, '0') + ' of 07 \u00b7 ' + esc(s.nick) + '</p><h2>' + esc(s.full) + '</h2>' +
+    return '<p class="kick">Step ' + String(stop.step + 2).padStart(2, '0') + ' of 07 \u00b7 ' + esc(s.nick) + '</p><h2>' + esc(s.full) + '</h2>' +
       '<p class="lead">' + esc(s.about[0]) + '</p>' + s.about.slice(1).map(a => '<p class="more">' + esc(a) + '</p>').join('') +
       '<ul class="chips">' + s.stops.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       (s.papers ? '<h3>' + esc(s.papersTitle || 'Papers') + '</h3><ul class="facts">' + s.papers.map(p => '<li><b>' + esc(p.name) + '</b> ' + esc(p.text) + '</li>').join('') + '</ul>' : '') +

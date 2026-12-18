@@ -3,7 +3,7 @@
    the set rounds, couples on the dance floor, mezzanine rail guests
    (Ara models). Present day and night (always); lite posts drop on
    mobile. Tour aisle door -> dance floor -> banquet/bar -> lift clear. */
-import { hostScene } from './_host.js?v=16';
+import { hostScene } from './_host.js?v=17';
 
 const GY = 0.14, MY = 3.74;
 const MODELS = ['street-woman-24', 'street-man-33', 'office-staff-woman-28', 'office-staff-man-30'];

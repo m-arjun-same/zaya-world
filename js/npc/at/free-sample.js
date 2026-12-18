@@ -3,7 +3,7 @@
    guests, soft-drink kiosk + hall bar staff, tall-table guests inside
    (Ara models). Present day and night; lite posts drop on mobile.
    Manager tour aisle door -> Elite screen -> bar -> courtyard stage clear. */
-import { hostScene } from './_host.js?v=16';
+import { hostScene } from './_host.js?v=17';
 
 const GY = 0.14;
 const MODELS = ['street-woman-24', 'street-man-33', 'office-staff-woman-28', 'office-staff-man-30'];
